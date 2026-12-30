@@ -1,8 +1,8 @@
 bl_info = {
     "name": "Mario Galaxy Map Editor / Converter",
     "author": "Louis Miles",
-    "version": (0, 6, 0),
-    "blender": (4, 4, 0),
+    "version": (0, 7, 0),
+    "blender": (5, 2, 0),
     "location": "In 3D Viewport right under 'Mario Galaxy'",
     "description": "Transforms Blender into a Mario Galaxy Level Editor",
     "warning": "Work in Progress!! Make Backups!, No rendering of original Assets, only your assets from your Blend files",
@@ -1136,6 +1136,9 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                     print(name)
                     print()
                     bpy.ops.object.empty_add(type='PLAIN_AXES', radius=20, align='WORLD', location=(pos_x, pos_y, pos_z), scale=(scale_x, scale_y, scale_z), rotation=(dir_x, dir_y, dir_z))
+                    
+                    bpy.context.object.color = (0, 1, 1, 1)
+                    
                     #Scaling beim vorherigen Befehl wird ignoriert, lol. Also:
                     bpy.context.object.scale[0] = scale_x
                     bpy.context.object.scale[1] = scale_y
@@ -1299,6 +1302,9 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                     print(name)
                     print()
                     bpy.ops.object.empty_add(type='SPHERE', radius=20, align='WORLD', location=(pos_x, pos_y, pos_z), scale=(scale_x, scale_y, scale_z), rotation=(dir_x, dir_y, dir_z))
+                    
+                    bpy.context.object.color = (1, 0, 0, 1)
+                    
                     #Scaling beim vorherigen Befehl wird ignoriert, lol. Also:
                     bpy.context.object.scale[0] = scale_x
                     bpy.context.object.scale[1] = scale_y
@@ -1699,7 +1705,11 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                     print("Gravity Objekt kommt -----------------------------------")
                     print(name)
                     print()
-                    bpy.ops.object.volume_add(align='WORLD', location=(pos_x, pos_y, pos_z), scale=(1, 1, 1), rotation=(dir_x, dir_y, dir_z))
+                    #bpy.ops.object.volume_add(align='WORLD', location=(pos_x, pos_y, pos_z), scale=(1, 1, 1), rotation=(dir_x, dir_y, dir_z))
+                    bpy.ops.object.empty_add(type='SPHERE', radius=100, align='WORLD', location=(pos_x, pos_y, pos_z), scale=(1, 1, 1), rotation=(dir_x, dir_y, dir_z))
+                    
+                    bpy.context.object.color = (0, 1, 0, 1)
+                    
                     #Scaling beim vorherigen Befehl wird ignoriert, lol. Also:
                     #bpy.context.object.scale[0] = scale_x
                     #bpy.context.object.scale[1] = scale_y
@@ -1800,15 +1810,16 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                         modifier.node_group = bpy.data.node_groups["GlobalPlaneGravity"] #Falls es nen ungueltigen Objektnamen nutzt
                     
                     #Gravity Parameter applien:
-                    bpy.context.object.modifiers["GRAVITY"]["Input_2"] = float(Range)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_3"] = float(Distant)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_4"] = int(Obj_arg0)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_5"] = int(Obj_arg1)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_6"] = int(Obj_arg2)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_7"] = int(Obj_arg3)
-                    bpy.context.object.modifiers["GRAVITY"]["Input_8"][0] = scale_x
-                    bpy.context.object.modifiers["GRAVITY"]["Input_8"][2] = scale_z
-                    bpy.context.object.modifiers["GRAVITY"]["Input_8"][1] = scale_y
+                    
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_2.value = float(Range)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_3.value = float(Distant)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_4.value = int(Obj_arg0)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_5.value = int(Obj_arg1)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_6.value = int(Obj_arg2)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_7.value = int(Obj_arg3)
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_8.value[0] = scale_x
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_8.value[2] = scale_z
+                    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_8.value[1] = scale_y
                     
                     # #Path Zeug:
                     # if not CommonPath_ID == "-1":
@@ -1826,28 +1837,28 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                         
                     #nur wenn planar:
                     if Gravity_type == "GlobalPlaneGravity":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 0 #Sphere
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = False #0
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 0 #Sphere
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = False #0
                         
                     if Gravity_type == "GlobalPlaneGravityInBox":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 1 #Cube
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = False #0
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 1 #Cube
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = False #0
                         
                     if Gravity_type == "GlobalPlaneGravityInCylinder":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 2 #Cylinder
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = False #0
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 2 #Cylinder
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = False #0
                         
                     if Gravity_type == "ZeroGravitySphere":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 0 #Sphere
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = True #1
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 0 #Sphere
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = True #1
                         
                     if Gravity_type == "ZeroGravityBox":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 1 #Cube
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = True #1
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 1 #Cube
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = True #1
                         
                     if Gravity_type == "ZeroGravityCylinder":
-                        bpy.context.object.modifiers["GRAVITY"]["Input_10"] = 2 #Cylinder
-                        bpy.context.object.modifiers["GRAVITY"]["Input_11"] = True #1
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10.value = 2 #Cylinder
+                        bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11.value = True #1
                     
                     #########################################################
                     
@@ -1868,15 +1879,21 @@ def CSVtoBlender(self, GalaxyMapName, ZoneID, AssetSearch, MapAssetBlendFile, Bl
                     
                     
                     
-                    ##FIX. DER GEHT. YEEEEEEEES
-                    col = bpy.data.collections['Gravities' + ZonePrefix]
-                    obj = bpy.context.object
-                    #bpy.context.scene.collection.children.link(col)
-                    for other_col in obj.users_collection:
-                        other_col.objects.unlink(obj)
-                    if obj.name not in col.objects:
-                        col.objects.link(obj)
+                    # ##FIX. DER GEHT. YEEEEEEEES
+                    # col = bpy.data.collections['Gravities' + ZonePrefix]
+                    # obj = bpy.context.object
+                    # #bpy.context.scene.collection.children.link(col)
+                    # for other_col in obj.users_collection:
+                        # other_col.objects.unlink(obj)
+                    # if obj.name not in col.objects:
+                        # col.objects.link(obj)
 
+                    
+                    ### In richtige Collection verschieben - Update da es kein Volume mehr ist!
+                    
+                    obj = bpy.context.active_object # Erstellte Obj is the active one
+                    bpy.ops.collection.objects_remove_all()# Remove object from all collections not used in a scene
+                    bpy.data.collections['Gravities' + ZonePrefix].objects.link(obj)# add it to our specific collection
                     
                     
                     
@@ -2892,14 +2909,22 @@ def Export(GalaxyMapName, ZoneID):
         for obj in bpy.data.collections["Debug" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
             if (obj["Layer"]) == LayerName:
 
+
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+
                 name = get_base_object_name(obj.name)
                 I_id = (obj["Link ID"])
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0])
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -2946,14 +2971,21 @@ def Export(GalaxyMapName, ZoneID):
         for obj in bpy.data.collections["Positions" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
             if (obj["Layer"]) == LayerName:
 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+
                 name = get_base_object_name(obj.name)
                 PosName = (obj["Position Name"])
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 #scale_x = (obj.scale[0])
                 #scale_y = (obj.scale[2])
                 #scale_z = (obj.scale[1])
@@ -3039,12 +3071,19 @@ def Export(GalaxyMapName, ZoneID):
                 SW_AWAKE = (obj["SW_AWAKE"])
                 SW_PARAM = (obj["SW_PARAM"])
 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0])
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -3052,13 +3091,39 @@ def Export(GalaxyMapName, ZoneID):
                 CastId = (obj["Cast Group ID"])
                 ViewGroupId = (obj["View Group ID"])
                 ShapeModelNo = (obj["Model ID"])
-                CommonPath_ID = (obj["Path ID"])
+                #CommonPath_ID = (obj["Path ID"])
                 ClippingGroupId = (obj["Clipping Group ID"])
                 GroupId = (obj["Group ID"])
                 DemoGroupId = (obj["Cutscene Group ID"])
                 MapParts_ID = (obj["Linked MapParts ID"])
                 Obj_ID = (obj["Linked Object ID"])
                 ParentId = (obj["Parent Object ID"])    
+
+                # PATH
+                
+                if (obj["Path ID"]) == -1 or (obj["Path ID"]) == None:
+                    CommonPath_ID = -1
+                else:
+                    try:
+                        PathObjektName = (obj["Path ID"])
+                        CommonPath_ID = PathNamenListe.index(PathObjektName.name)
+                    except:
+                        
+                        DataNameVomPfad = str((obj["Path ID"])) + str(ZonePrefix)
+                        
+                        GefundenesObj = next((obj for obj in bpy.data.objects if obj.data and obj.data.name == DataNameVomPfad), None)
+                        
+                        
+                        print("XXXXXXXXXXXXXXXXXX KAS")
+                        print(GefundenesObj)
+                        print(DataNameVomPfad)
+
+                        if GefundenesObj:
+                            print(f"Objekt gefunden: {GefundenesObj.name}")
+                        else:
+                            print("Kein Objekt mit diesem data.name gefunden.")
+                        
+                        CommonPath_ID = PathNamenListe.index(GefundenesObj.name)
 
                 
                 dir_x = (math.degrees(dir_x)) #radians zu Grad (degree)
@@ -3120,12 +3185,19 @@ def Export(GalaxyMapName, ZoneID):
                 SW_B = (obj["SW_B"])
                 SW_AWAKE = (obj["SW_AWAKE"])
                 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+                
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0])
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -3163,12 +3235,39 @@ def Export(GalaxyMapName, ZoneID):
                 
                     
                 
-                CommonPath_ID = (obj["Path ID"])
+                #CommonPath_ID = (obj["Path ID"])
                 ClippingGroupId = (obj["Clipping Group ID"])
                 GroupId = (obj["Group ID"])
                 DemoGroupId = (obj["Cutscene Group ID"])
                 MapParts_ID = (obj["Linked MapParts ID"])
                 Obj_ID = (obj["Linked Object ID"])  
+                
+                # PATH
+                
+                if (obj["Path ID"]) == -1 or (obj["Path ID"]) == None:
+                    CommonPath_ID = -1
+                else:
+                    try:
+                        PathObjektName = (obj["Path ID"])
+                        CommonPath_ID = PathNamenListe.index(PathObjektName.name)
+                    except:
+                        
+                        DataNameVomPfad = str((obj["Path ID"])) + str(ZonePrefix)
+                        
+                        GefundenesObj = next((obj for obj in bpy.data.objects if obj.data and obj.data.name == DataNameVomPfad), None)
+                        
+                        
+                        print("XXXXXXXXXXXXXXXXXX KAS")
+                        print(GefundenesObj)
+                        print(DataNameVomPfad)
+
+                        if GefundenesObj:
+                            print(f"Objekt gefunden: {GefundenesObj.name}")
+                        else:
+                            print("Kein Objekt mit diesem data.name gefunden.")
+                        
+                        CommonPath_ID = PathNamenListe.index(GefundenesObj.name)
+                
                 
                 #Baue CSV Code zusammen:
                 OBJEKTCODE = str(name) + "," + str(I_id) + "," + str(Obj_arg0) + "," + str(Obj_arg1) + "," + str(Obj_arg2) + "," + str(Obj_arg3) + "," + str(Obj_arg4) + "," + str(Obj_arg5) + "," + str(Obj_arg6) + "," + str(Obj_arg7) + "," + str(Priority) + "," + str(SW_APPEAR) + "," + str(SW_A) + "," + str(SW_B) + "," + str(SW_AWAKE) + "," + str(pos_x) + "," + str(pos_y) + "," + str(pos_z) + "," + str(dir_x) + "," + str(dir_y) + "," + str(dir_z) + "," + str(scale_x) + "," + str(scale_y) + "," + str(scale_z) + "," + str(FollowId) + "," + str(AreaShapeNo) + "," + str(CommonPath_ID) + "," + str(ClippingGroupId) + "," + str(GroupId) + "," + str(DemoGroupId) + "," + str(MapParts_ID) + "," + str(Obj_ID)
@@ -3225,12 +3324,19 @@ def Export(GalaxyMapName, ZoneID):
                 SW_AWAKE = (obj["SW_AWAKE"])
                 Validity = (obj["Validity"])
 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0])
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -3317,12 +3423,19 @@ def Export(GalaxyMapName, ZoneID):
                 SW_B = (obj["SW_B"])
                 DemoSkip = (obj["Skippable"])
                 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+                
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0])
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -3408,12 +3521,19 @@ def Export(GalaxyMapName, ZoneID):
                     MessageId = (obj["Message ID"])
                     ParamScale = (obj["Speed Scale"])
                     
+                    #Rotation mode convert
+                    rot = obj.matrix_world.to_quaternion()
+                    euler_xzy = rot.to_euler('XZY')
+                    
                     pos_x = (obj.location[0])
                     pos_y = (obj.location[2])
                     pos_z = (obj.location[1]) * -1
-                    dir_x = (obj.rotation_euler[0])
-                    dir_y = (obj.rotation_euler[2])
-                    dir_z = (obj.rotation_euler[1]) * -1
+                    dir_x = euler_xzy.x
+                    dir_y = euler_xzy.z
+                    dir_z = euler_xzy.y * -1
+                    # dir_x = (obj.rotation_euler[0])
+                    # dir_y = (obj.rotation_euler[2])
+                    # dir_z = (obj.rotation_euler[1]) * -1
                     scale_x = (obj.scale[0])
                     scale_y = (obj.scale[2])
                     scale_z = (obj.scale[1])
@@ -3425,7 +3545,7 @@ def Export(GalaxyMapName, ZoneID):
                     CastId = (obj["Cast Group ID"])
                     ViewGroupId = (obj["View Group ID"])
                     ShapeModelNo = (obj["Model ID"])
-                    CommonPath_ID = (obj["Path ID"])
+                    #CommonPath_ID = (obj["Path ID"])
                     ClippingGroupId = (obj["Clipping Group ID"])
                     GroupId = (obj["Group ID"])
                     DemoGroupId = (obj["Cutscene Group ID"])
@@ -3433,10 +3553,37 @@ def Export(GalaxyMapName, ZoneID):
                     Obj_ID = (obj["Linked Object ID"])
                     GeneratorID = (obj["Generator Object ID"])
                     
+                    # PATH
+                    
+                    if (obj["Path ID"]) == -1 or (obj["Path ID"]) == None:
+                        CommonPath_ID = -1
+                    else:
+                        try:
+                            PathObjektName = (obj["Path ID"])
+                            CommonPath_ID = PathNamenListe.index(PathObjektName.name)
+                        except:
+                            
+                            DataNameVomPfad = str((obj["Path ID"])) + str(ZonePrefix)
+                            
+                            GefundenesObj = next((obj for obj in bpy.data.objects if obj.data and obj.data.name == DataNameVomPfad), None)
+                            
+                            
+                            print("XXXXXXXXXXXXXXXXXX KAS")
+                            print(GefundenesObj)
+                            print(DataNameVomPfad)
+
+                            if GefundenesObj:
+                                print(f"Objekt gefunden: {GefundenesObj.name}")
+                            else:
+                                print("Kein Objekt mit diesem data.name gefunden.")
+                            
+                            CommonPath_ID = PathNamenListe.index(GefundenesObj.name)
                     
                     
                     #Baue CSV Code zusammen:
                     OBJEKTCODE = str(name) + "," + str(I_id) + "," + str(obj_arg0) + "," + str(obj_arg1) + "," + str(obj_arg2) + "," + str(obj_arg3) + "," + str(obj_arg4) + "," + str(obj_arg5) + "," + str(obj_arg6) + "," + str(obj_arg7) + "," + str(CameraSetId) + "," + str(SW_APPEAR) + "," + str(SW_DEAD) + "," + str(SW_A) + "," + str(SW_B) + "," + str(SW_AWAKE) + "," + str(SW_PARAM) + "," + str(MessageId) + "," + str(ParamScale) + "," + str(pos_x) + "," + str(pos_y) + "," + str(pos_z) + "," + str(dir_x) + "," + str(dir_y) + "," + str(dir_z) + "," + str(scale_x) + "," + str(scale_y) + "," + str(scale_z) + "," + str(CastId) + "," + str(ViewGroupId) + "," + str(ShapeModelNo) + "," + str(CommonPath_ID) + "," + str(ClippingGroupId) + "," + str(GroupId) + "," + str(DemoGroupId) + "," + str(MapParts_ID) + "," + str(Obj_ID) + "," + str(GeneratorID)
+                    #OBJEKTCODE = str(name) + "," + str(CommonPath_ID) ### TEST!!!
+                    
                     
                     blenderCipher.write('\n'+OBJEKTCODE) #Schreibe Code in die CSV
                     
@@ -3471,7 +3618,6 @@ def Export(GalaxyMapName, ZoneID):
         blenderCipher.write(CSVheadings) #Die Headings hinzufuegen
 
 
-
         active = bpy.context.view_layer.objects.active
 
         for obj in bpy.data.collections["Gravities" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
@@ -3481,20 +3627,20 @@ def Export(GalaxyMapName, ZoneID):
                 if obj.modifiers["GRAVITY"].node_group.name == "GlobalPlaneGravity":
                     
                     #Sphere
-                    if obj.modifiers["GRAVITY"]["Input_10"] == 0:
-                        if obj.modifiers["GRAVITY"]["Input_11"] == 0:
+                    if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 0:
+                        if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
                             name = "GlobalPlaneGravity"
                         else:
                             name = "ZeroGravitySphere"
                     #Cube
-                    if obj.modifiers["GRAVITY"]["Input_10"] == 1:
-                        if obj.modifiers["GRAVITY"]["Input_11"] == 0:
+                    if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 1:
+                        if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
                             name = "GlobalPlaneGravityInBox"
                         else:
                             name = "ZeroGravityBox"
                     #Cylinder
-                    if obj.modifiers["GRAVITY"]["Input_10"] == 2:
-                        if obj.modifiers["GRAVITY"]["Input_11"] == 0:
+                    if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 2:
+                        if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
                             name = "GlobalPlaneGravityInCylinder"
                         else:
                             name = "ZeroGravityCylinder"
@@ -3503,12 +3649,12 @@ def Export(GalaxyMapName, ZoneID):
                 
                 
                 I_id = (obj["Link ID"])
-                Obj_arg0 = obj.modifiers["GRAVITY"]["Input_4"]
-                Obj_arg1 = obj.modifiers["GRAVITY"]["Input_5"]
-                Obj_arg2 = obj.modifiers["GRAVITY"]["Input_6"]
-                Obj_arg3 = obj.modifiers["GRAVITY"]["Input_7"]
-                Range = obj.modifiers["GRAVITY"]["Input_2"]
-                Distant = obj.modifiers["GRAVITY"]["Input_3"]
+                Obj_arg0 = obj.modifiers["GRAVITY"].properties.inputs.Input_4.value
+                Obj_arg1 = obj.modifiers["GRAVITY"].properties.inputs.Input_5.value
+                Obj_arg2 = obj.modifiers["GRAVITY"].properties.inputs.Input_6.value
+                Obj_arg3 = obj.modifiers["GRAVITY"].properties.inputs.Input_7.value
+                Range = obj.modifiers["GRAVITY"].properties.inputs.Input_2.value
+                Distant = obj.modifiers["GRAVITY"].properties.inputs.Input_3.value
                 Priority = (obj["Priority"])
                 Inverse = (obj["Inverse"])
                 Power = (obj["Power"])
@@ -3519,26 +3665,38 @@ def Export(GalaxyMapName, ZoneID):
                 SW_B = (obj["SW_B"])
                 SW_AWAKE = (obj["SW_AWAKE"])
                 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+                
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
-                scale_x = obj.modifiers["GRAVITY"]["Input_8"][0]
-                scale_y = obj.modifiers["GRAVITY"]["Input_8"][2]
-                scale_z = obj.modifiers["GRAVITY"]["Input_8"][1]
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
+                scale_x = obj.modifiers["GRAVITY"].properties.inputs.Input_8.value[0]
+                scale_y = obj.modifiers["GRAVITY"].properties.inputs.Input_8.value[2]
+                scale_z = obj.modifiers["GRAVITY"].properties.inputs.Input_8.value[1]
                 
                 FollowId = (obj["Linked Area ID"])
                 
                 ### PATH:
                 #CommonPath_ID = (obj["Path ID"])
                 try:
-                    GNodePathObjName = str(obj.modifiers["GRAVITY"]["Input_9"].name) #Den Objektnamen im GeometryNode rauskriegen
-                    CommonPath_ID = bpy.data.objects[GNodePathObjName].data.name #Kriege Curve Data Namen (nicht objektnamen)
-                    CommonPath_ID = CommonPath_ID.replace(ZonePrefix, '') #Prefix entfernen
+                    PathObjektName = obj.modifiers["GRAVITY"].properties.inputs.Input_9.value #Den Objektnamen im GeometryNode rauskriegen
+                    CommonPath_ID = PathNamenListe.index(PathObjektName.name)
                 except:
                     CommonPath_ID = int(-1) #Falls es leer ist oder die Curvedatanamen keine Zahl ist, nehme einfach -1
+                    
+                    
+
+                
+                    
+                    
                 ######
                 
                 ClippingGroupId = (obj["Clipping Group ID"])
@@ -3586,43 +3744,58 @@ def Export(GalaxyMapName, ZoneID):
 
 
         active = bpy.context.view_layer.objects.active
-
+        
+        I_id_Counter = 0
+        
         for obj in bpy.data.collections["ZonePositions" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
-            if (obj["Layer"]) == LayerName:
+            #if (obj["Layer"]) == LayerName:
 
 
-                if obj.instance_type == 'COLLECTION':#Checken, ob das Objekt ne Collection Instanz nutzt
-                    print("Nutzt Collection Instanz")
-                    try:
-                        name = (obj.instance_collection.name) #Nehme Namen der Collection als Objektnamen
-                    except:
-                        name = (obj.name)
-                else:
-                    print("Nutzt KEINE Collection Instanz")
+            if obj.instance_type == 'COLLECTION':#Checken, ob das Objekt ne Collection Instanz nutzt
+                print("Nutzt Collection Instanz")
+                try:
+                    name = (obj.instance_collection.name) #Nehme Namen der Collection als Objektnamen
+                except:
                     name = (obj.name)
-                I_id = (obj["Link ID"])
-                
-                pos_x = (obj.location[0])
-                pos_y = (obj.location[2])
-                pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
-                #scale_x = (obj.scale[0])
-                #scale_y = (obj.scale[2])
-                #scale_z = (obj.scale[1])
-                
-                dir_x = (math.degrees(dir_x)) #radians zu Grad (degree)
-                dir_y = (math.degrees(dir_y))
-                dir_z = (math.degrees(dir_z))
-                
-                #Baue CSV Code zusammen:
-                OBJEKTCODE = str(name) + "," + str(I_id) + "," + str(pos_x) + "," + str(pos_y) + "," + str(pos_z) + "," + str(dir_x) + "," + str(dir_y) + "," + str(dir_z)
-                
-                blenderCipher.write('\n'+OBJEKTCODE) #Schreibe Code in die CSV
-                
-                print(name) #Debug
-                print(OBJEKTCODE) #Debug
+            else:
+                print("Nutzt KEINE Collection Instanz")
+                name = (obj.name)
+            
+            
+            
+            
+            #I_id = (obj["Link ID"])
+            I_id = I_id_Counter
+            I_id_Counter = I_id_Counter + 1
+            
+            #Rotation mode convert
+            rot = obj.matrix_world.to_quaternion()
+            euler_xzy = rot.to_euler('XZY')
+            
+            pos_x = (obj.location[0])
+            pos_y = (obj.location[2])
+            pos_z = (obj.location[1]) * -1
+            dir_x = euler_xzy.x
+            dir_y = euler_xzy.z
+            dir_z = euler_xzy.y * -1
+            # dir_x = (obj.rotation_euler[0])
+            # dir_y = (obj.rotation_euler[2])
+            # dir_z = (obj.rotation_euler[1]) * -1
+            #scale_x = (obj.scale[0])
+            #scale_y = (obj.scale[2])
+            #scale_z = (obj.scale[1])
+            
+            dir_x = (math.degrees(dir_x)) #radians zu Grad (degree)
+            dir_y = (math.degrees(dir_y))
+            dir_z = (math.degrees(dir_z))
+            
+            #Baue CSV Code zusammen:
+            OBJEKTCODE = str(name) + "," + str(I_id) + "," + str(pos_x) + "," + str(pos_y) + "," + str(pos_z) + "," + str(dir_x) + "," + str(dir_y) + "," + str(dir_z)
+            
+            blenderCipher.write('\n'+OBJEKTCODE) #Schreibe Code in die CSV
+            
+            print(name) #Debug
+            print(OBJEKTCODE) #Debug
             
         blenderCipher.close() #CSV Datei schliessen
 
@@ -3657,12 +3830,19 @@ def Export(GalaxyMapName, ZoneID):
                 obj_arg0 = (obj["Entrance Type"])
                 Camera_id = (obj["Camera ID"])
                 
+                #Rotation mode convert
+                rot = obj.matrix_world.to_quaternion()
+                euler_xzy = rot.to_euler('XZY')
+                
                 pos_x = (obj.location[0])
                 pos_y = (obj.location[2])
                 pos_z = (obj.location[1]) * -1
-                dir_x = (obj.rotation_euler[0])
-                dir_y = (obj.rotation_euler[2])
-                dir_z = (obj.rotation_euler[1]) * -1
+                dir_x = euler_xzy.x
+                dir_y = euler_xzy.z
+                dir_z = euler_xzy.y * -1
+                # dir_x = (obj.rotation_euler[0])
+                # dir_y = (obj.rotation_euler[2])
+                # dir_z = (obj.rotation_euler[1]) * -1
                 scale_x = (obj.scale[0]) #Wofur...
                 scale_y = (obj.scale[2])
                 scale_z = (obj.scale[1])
@@ -3686,6 +3866,250 @@ def Export(GalaxyMapName, ZoneID):
         os.popen(("pyjmap tojmap smg ") + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Start\\'+LayerName+'\\StartInfo ') + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Start\\'+LayerName+'\\StartInfo'))
 
 
+
+
+
+
+
+        
+    #################################### PATH EXPORT ##########################################
+
+    ## Muss zuerst passieren, damit man bei den Objekten die richtigen Path IDs zuweisen kann
+
+
+    C = bpy.context
+
+    PathID_Counter = 0
+    PathNamenListe = []
+    
+    # Die Path Objekt Namen kommen in die Liste, um
+    # später anhand des Namens die ID zu kriegen
+
+
+
+    ############### PATHS ##################
+
+
+    ######### PATH OBJECTS ########
+
+    CSVheadingsPath = "name:String:0,type:String:0,closed:String:0,num_pnt:Int:0,l_id:Int:0,path_arg0:Int:0,path_arg1:Int:0,path_arg2:Int:0,path_arg3:Int:0,path_arg4:Int:0,path_arg5:Int:0,path_arg6:Int:0,path_arg7:Int:0,usage:String:0,no:Short:0,Path_ID:Short:0"
+
+
+    os.popen(("mkdir ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
+    blenderCipher=open(bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo','w') # Text Datei erstellen und oeffnen (ueberschreibt es auch)
+    blenderCipher.write(CSVheadingsPath) #Die Headings hinzufuegen
+
+
+
+    active = bpy.context.view_layer.objects.active
+
+
+    # import re
+
+    # def natural_key(obj):
+        # return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', obj.name)]
+
+
+    for obj in bpy.data.collections["Paths" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
+    #for obj in sorted(bpy.data.collections["Paths" + ZonePrefix].all_objects, key=natural_key):
+    
+        
+    
+        #Zaehle Points:
+        #TheCurve = bpy.context.active_object
+        #TheBez_points = TheCurve.data.splines[0].bezier_points
+        TheBez_points = obj.data.splines[0].bezier_points
+        
+        
+        
+        # NAME
+        if (obj["Name Alternative"]) == "":
+            name = obj.name #Nehme Objektnamen als name
+        else:
+            name = (obj["Name Alternative"]) #Nehme Text aus der 'Name Alternative' property
+        type = "Bezier" #Sind andere Typen uberhaupt moglich?
+        
+        PathNamenListe.append(str(name))
+        
+        
+        if obj.data.splines[0].use_cyclic_u == False:
+            closed = "OPEN"
+        else:
+            closed = "CLOSE"
+            
+        num_pnt = len(TheBez_points[:])
+        
+        #l_id = obj.data.name
+        #l_id = l_id.replace(ZonePrefix, '')  #Zonen Prefix entfernen
+        
+        ## COUNTER ##
+        l_id = PathID_Counter
+        PathID_Counter = PathID_Counter + 1
+        
+        path_arg0 = (obj["PathArg0 (Posture Type)"])
+        path_arg1 = (obj["PathArg1 (Stop Motion Type)"])
+        path_arg2 = (obj["PathArg2 (Guide Type)"])
+        path_arg3 = (obj["PathArg3"])
+        path_arg4 = (obj["PathArg4 (Initial Position Type)"])
+        path_arg5 = (obj["PathArg5"])
+        path_arg6 = (obj["PathArg6"])
+        path_arg7 = (obj["PathArg7"])
+        usage = (obj["Usage"])
+        no = l_id
+        Path_ID = "-1" #Ist immer -1
+        
+        
+        #Baue CSV Code zusammen:
+        OBJEKTCODE = str(name) + "," + str(type) + "," + str(closed) + "," + str(num_pnt) + "," + str(l_id) + "," + str(path_arg0) + "," + str(path_arg1) + "," + str(path_arg2) + "," + str(path_arg3) + "," + str(path_arg4) + "," + str(path_arg5) + "," + str(path_arg6) + "," + str(path_arg7) + "," + str(usage) + "," + str(no) + "," + str(Path_ID)
+        
+        blenderCipher.write('\n'+OBJEKTCODE) #Schreibe Code in die CSV
+        
+        print(name) #Debug
+        print(OBJEKTCODE) #Debug
+        
+    blenderCipher.close() #CSV Datei schliessen
+    
+    ### Path Liste anhand der IDs sortieren, damit die Reihenfolge stimmt
+    file_name = bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo'
+    with open(file_name, mode='r') as file:
+        reader = csv.reader(file)
+        header = next(reader)
+        data = list(reader)
+
+    # Sortieren nach der 5. Spalte (Path Id)
+    data.sort(key=lambda row: int(row[4]))
+
+    with open(file_name, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(header)
+        writer.writerows(data)
+
+
+
+    ######### PATH POINTS ########
+
+
+    CSVheadingsPoints = "point_arg0:Int:0,point_arg1:Int:0,point_arg2:Int:0,point_arg3:Int:0,point_arg4:Int:0,point_arg5:Int:0,point_arg6:Int:0,point_arg7:Int:0,pnt0_x:Float:0.0,pnt0_y:Float:0.0,pnt0_z:Float:0.0,pnt1_x:Float:0.0,pnt1_y:Float:0.0,pnt1_z:Float:0.0,pnt2_x:Float:0.0,pnt2_y:Float:0.0,pnt2_z:Float:0.0,id:Short:0"
+
+
+    active = bpy.context.view_layer.objects.active
+    bpy.context.view_layer.update()   # <---- FIX wo es weirderweise die lokale Pos von SplinePunkten exportiert, wenn ein Splinepunkt da ist wo dessen Pivot Point ist. WTF 
+    for obj in bpy.data.collections["Paths" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
+        
+        #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        #os.popen(("mkdir ") + (bpy.path.abspath('//04_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
+        import sys, getopt
+        import os
+        import bpy
+        import bpy
+        import math
+        import mathutils
+        import os
+        import math
+        import subprocess
+
+        #MapName = "TestomatPATHSMap"
+
+
+        os.popen(("mkdir ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
+
+
+        # #obj = bpy.context.active_object
+        # objType = obj.type
+        # l_id = obj.data.name
+        # l_id = l_id.replace(ZonePrefix, '')  #Zonen Prefix entfernen
+        # Path_ID = l_id
+        
+        l_id = PathNamenListe.index(obj.name)
+        print(str("sadadfsafsd  ") + str(l_id))
+        Path_ID = str(l_id)
+
+
+        beziers = []
+
+        for subcurve in obj.data.splines:
+            if subcurve.type == 'BEZIER':
+                beziers.append(subcurve)
+                            
+
+        for subcurve in obj.data.splines:
+            
+            count = 0 #Point IDs zum Zaehlen
+            
+            
+            blenderCipher=open(bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathPointInfo.'+Path_ID,'w') # Text Datei erstellen und oeffnen (ueberschreibt es auch)
+
+            blenderCipher.write("point_arg0:Int:0,point_arg1:Int:0,point_arg2:Int:0,point_arg3:Int:0,point_arg4:Int:0,point_arg5:Int:0,point_arg6:Int:0,point_arg7:Int:0,pnt0_x:Float:0.0,pnt0_y:Float:0.0,pnt0_z:Float:0.0,pnt1_x:Float:0.0,pnt1_y:Float:0.0,pnt1_z:Float:0.0,pnt2_x:Float:0.0,pnt2_y:Float:0.0,pnt2_z:Float:0.0,id:Short:0");
+            #str = '%d,%f,%f,%f,%f,%f,%f,%f,%f,%f\n'
+
+            for bezier in beziers:
+                for point in bezier.bezier_points:
+                    
+                    point_arg0 = math.degrees(point.tilt) #radians zu Grad (degree)
+                    point_arg0 = round(point_arg0)
+                    
+                    if point.radius > 1 or point.radius == 1:
+                        point_arg5 = -1
+                    else:
+                        point_arg5 = float(point.radius) * 10000
+                        point_arg5 = round(point_arg5)
+                    
+                    try:
+                        PointiID = str(count)
+                        point_arg1 = obj.modifiers[PointiID]["Input_4"]
+                        point_arg2 = obj.modifiers[PointiID]["Input_5"]
+                        point_arg3 = obj.modifiers[PointiID]["Input_6"]
+                        point_arg4 = obj.modifiers[PointiID]["Input_7"]
+                        
+                        point_arg6 = obj.modifiers[PointiID]["Input_9"]
+                        point_arg7 = obj.modifiers[PointiID]["Input_10"]
+                    except:
+                        point_arg1 = "-1"
+                        point_arg2 = "-1"
+                        point_arg3 = "-1"
+                        point_arg4 = "-1"
+                        
+                        point_arg6 = "-1"
+                        point_arg7 = "-1"
+                    
+                    
+
+                    #### Lokale Pos zu Globale verwandeln:
+                    
+                    SMGPointXYZ = obj.matrix_world @ point.co
+                    SMGPointLEFT_XYZ = obj.matrix_world @ point.handle_left
+                    SMGPointRIGHT_XYZ = obj.matrix_world @ point.handle_right
+                    
+                    SMGPointX = SMGPointXYZ[0]
+                    SMGPointY = SMGPointXYZ[2]
+                    SMGPointZ = -SMGPointXYZ[1]
+                    
+                    SMGPointLeftX = SMGPointLEFT_XYZ[0]
+                    SMGPointLeftY = SMGPointLEFT_XYZ[2]
+                    SMGPointLeftZ = -SMGPointLEFT_XYZ[1]
+                    
+                    SMGPointRightX = SMGPointRIGHT_XYZ[0]
+                    SMGPointRightY = SMGPointRIGHT_XYZ[2]
+                    SMGPointRightZ = -SMGPointRIGHT_XYZ[1]
+                    
+                    
+                    
+                    
+                    blenderCipher.write(('\n') + str(point_arg0) + "," + str(point_arg1) + "," + str(point_arg2) + "," + str(point_arg3) + "," + str(point_arg4) + "," + str(point_arg5) + "," + str(point_arg6) + "," + str(point_arg7) + "," + str(SMGPointX) + "," +  str(SMGPointY) + "," +  str(SMGPointZ) + "," +  str(SMGPointLeftX) + "," +  str(SMGPointLeftY) + "," +  str(SMGPointLeftZ) + "," +  str(SMGPointRightX) + "," +  str(SMGPointRightY) + "," +  str(SMGPointRightZ) + "," +  str(count))
+                    count = count + 1
+
+            blenderCipher.close()
+        import subprocess
+        os.popen(("pyjmap tojmap smg ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+('\\stage\\jmp\\Path\\CommonPathPointInfo.')+Path_ID + (" ") + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathPointInfo.')+Path_ID)
+
+        
+        
+        #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    blenderCipher.close() #CSV Datei schliessen
+
+    #Wandle CSV zu BCSV
+    import subprocess
+    os.popen(("pyjmap tojmap smg ") + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo ') + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo'))
 
 
 
@@ -3968,221 +4392,8 @@ def Export(GalaxyMapName, ZoneID):
         CSVexport_StartInfo()#
         
         
-        
-    #################################### PATH EXPORT ##########################################
 
 
-
-
-    C = bpy.context
-
-
-
-    # rarcpackPath="C:/SuperMarioGravity/Tools/Archive/Rarc Tools/rarcpack-casesensitive.exe"
-    # yaz0encPath="C:/SuperMarioGravity/Tools/Archive/Rarc Tools/yaz0enc.exe"
-
-
-
-    ############### PATHS ##################
-
-
-    ######### PATH OBJECTS ########
-
-    CSVheadingsPath = "name:String:0,type:String:0,closed:String:0,num_pnt:Int:0,l_id:Int:0,path_arg0:Int:0,path_arg1:Int:0,path_arg2:Int:0,path_arg3:Int:0,path_arg4:Int:0,path_arg5:Int:0,path_arg6:Int:0,path_arg7:Int:0,usage:String:0,no:Short:0,Path_ID:Short:0"
-
-
-    os.popen(("mkdir ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
-    blenderCipher=open(bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo','w') # Text Datei erstellen und oeffnen (ueberschreibt es auch)
-    blenderCipher.write(CSVheadingsPath) #Die Headings hinzufuegen
-
-
-
-    active = bpy.context.view_layer.objects.active
-
-    for obj in bpy.data.collections["Paths" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
-        
-        #Zaehle Points:
-        #TheCurve = bpy.context.active_object
-        #TheBez_points = TheCurve.data.splines[0].bezier_points
-        TheBez_points = obj.data.splines[0].bezier_points
-        
-        
-        
-
-        if (obj["Name Alternative"]) == "":
-            name = obj.name #Nehme Objektnamen als name
-        else:
-            name = (obj["Name Alternative"]) #Nehme Text aus der 'Name Alternative' property
-        type = "Bezier" #Sind andere Typen uberhaupt moglich?
-        
-        if obj.data.splines[0].use_cyclic_u == False:
-            closed = "OPEN"
-        else:
-            closed = "CLOSE"
-            
-        num_pnt = len(TheBez_points[:])
-        l_id = obj.data.name
-        l_id = l_id.replace(ZonePrefix, '')  #Zonen Prefix entfernen
-        path_arg0 = (obj["PathArg0 (Posture Type)"])
-        path_arg1 = (obj["PathArg1 (Stop Motion Type)"])
-        path_arg2 = (obj["PathArg2 (Guide Type)"])
-        path_arg3 = (obj["PathArg3"])
-        path_arg4 = (obj["PathArg4 (Initial Position Type)"])
-        path_arg5 = (obj["PathArg5"])
-        path_arg6 = (obj["PathArg6"])
-        path_arg7 = (obj["PathArg7"])
-        usage = (obj["Usage"])
-        no = l_id
-        Path_ID = "-1" #Ist immer -1
-        
-        
-        #Baue CSV Code zusammen:
-        OBJEKTCODE = str(name) + "," + str(type) + "," + str(closed) + "," + str(num_pnt) + "," + str(l_id) + "," + str(path_arg0) + "," + str(path_arg1) + "," + str(path_arg2) + "," + str(path_arg3) + "," + str(path_arg4) + "," + str(path_arg5) + "," + str(path_arg6) + "," + str(path_arg7) + "," + str(usage) + "," + str(no) + "," + str(Path_ID)
-        
-        blenderCipher.write('\n'+OBJEKTCODE) #Schreibe Code in die CSV
-        
-        print(name) #Debug
-        print(OBJEKTCODE) #Debug
-        
-    blenderCipher.close() #CSV Datei schliessen
-    
-    ### Path Liste anhand der IDs sortieren, damit die Reihenfolge stimmt
-    file_name = bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo'
-    with open(file_name, mode='r') as file:
-        reader = csv.reader(file)
-        header = next(reader)
-        data = list(reader)
-
-    # Sortieren nach der 5. Spalte (Path Id)
-    data.sort(key=lambda row: int(row[4]))
-
-    with open(file_name, mode='w', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow(header)
-        writer.writerows(data)
-
-
-
-    ######### PATH POINTS ########
-
-
-    CSVheadingsPoints = "point_arg0:Int:0,point_arg1:Int:0,point_arg2:Int:0,point_arg3:Int:0,point_arg4:Int:0,point_arg5:Int:0,point_arg6:Int:0,point_arg7:Int:0,pnt0_x:Float:0.0,pnt0_y:Float:0.0,pnt0_z:Float:0.0,pnt1_x:Float:0.0,pnt1_y:Float:0.0,pnt1_z:Float:0.0,pnt2_x:Float:0.0,pnt2_y:Float:0.0,pnt2_z:Float:0.0,id:Short:0"
-
-
-    active = bpy.context.view_layer.objects.active
-
-    for obj in bpy.data.collections["Paths" + ZonePrefix].all_objects: #Jedes Objekt in csv umwandeln
-        
-        #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-        #os.popen(("mkdir ") + (bpy.path.abspath('//04_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
-        import sys, getopt
-        import os
-        import bpy
-        import bpy
-        import math
-        import mathutils
-        import os
-        import math
-        import subprocess
-
-        #MapName = "TestomatPATHSMap"
-
-
-        os.popen(("mkdir ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+str('\\stage\\jmp\\Path\\')).read() # Map Ordnerstruktur erstellen
-
-
-        #obj = bpy.context.active_object
-        objType = obj.type
-        l_id = obj.data.name
-        l_id = l_id.replace(ZonePrefix, '')  #Zonen Prefix entfernen
-        Path_ID = l_id
-
-
-        beziers = []
-
-        for subcurve in obj.data.splines:
-            if subcurve.type == 'BEZIER':
-                beziers.append(subcurve)
-                            
-
-        for subcurve in obj.data.splines:
-            
-            count = 0 #Point IDs zum Zaehlen
-            
-            
-            blenderCipher=open(bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathPointInfo.'+Path_ID,'w') # Text Datei erstellen und oeffnen (ueberschreibt es auch)
-
-            blenderCipher.write("point_arg0:Int:0,point_arg1:Int:0,point_arg2:Int:0,point_arg3:Int:0,point_arg4:Int:0,point_arg5:Int:0,point_arg6:Int:0,point_arg7:Int:0,pnt0_x:Float:0.0,pnt0_y:Float:0.0,pnt0_z:Float:0.0,pnt1_x:Float:0.0,pnt1_y:Float:0.0,pnt1_z:Float:0.0,pnt2_x:Float:0.0,pnt2_y:Float:0.0,pnt2_z:Float:0.0,id:Short:0");
-            #str = '%d,%f,%f,%f,%f,%f,%f,%f,%f,%f\n'
-
-            for bezier in beziers:
-                for point in bezier.bezier_points:
-                    
-                    point_arg0 = math.degrees(point.tilt) #radians zu Grad (degree)
-                    point_arg0 = round(point_arg0)
-                    
-                    if point.radius > 1 or point.radius == 1:
-                        point_arg5 = -1
-                    else:
-                        point_arg5 = float(point.radius) * 10000
-                        point_arg5 = round(point_arg5)
-                    
-                    try:
-                        PointiID = str(count)
-                        point_arg1 = obj.modifiers[PointiID]["Input_4"]
-                        point_arg2 = obj.modifiers[PointiID]["Input_5"]
-                        point_arg3 = obj.modifiers[PointiID]["Input_6"]
-                        point_arg4 = obj.modifiers[PointiID]["Input_7"]
-                        
-                        point_arg6 = obj.modifiers[PointiID]["Input_9"]
-                        point_arg7 = obj.modifiers[PointiID]["Input_10"]
-                    except:
-                        point_arg1 = "-1"
-                        point_arg2 = "-1"
-                        point_arg3 = "-1"
-                        point_arg4 = "-1"
-                        
-                        point_arg6 = "-1"
-                        point_arg7 = "-1"
-                    
-                    
-
-                    #### Lokale Pos zu Globale verwandeln:
-                    
-                    SMGPointXYZ = obj.matrix_world @ point.co
-                    SMGPointLEFT_XYZ = obj.matrix_world @ point.handle_left
-                    SMGPointRIGHT_XYZ = obj.matrix_world @ point.handle_right
-                    
-                    SMGPointX = SMGPointXYZ[0]
-                    SMGPointY = SMGPointXYZ[2]
-                    SMGPointZ = -SMGPointXYZ[1]
-                    
-                    SMGPointLeftX = SMGPointLEFT_XYZ[0]
-                    SMGPointLeftY = SMGPointLEFT_XYZ[2]
-                    SMGPointLeftZ = -SMGPointLEFT_XYZ[1]
-                    
-                    SMGPointRightX = SMGPointRIGHT_XYZ[0]
-                    SMGPointRightY = SMGPointRIGHT_XYZ[2]
-                    SMGPointRightZ = -SMGPointRIGHT_XYZ[1]
-                    
-                    
-                    
-                    
-                    blenderCipher.write(('\n') + str(point_arg0) + "," + str(point_arg1) + "," + str(point_arg2) + "," + str(point_arg3) + "," + str(point_arg4) + "," + str(point_arg5) + "," + str(point_arg6) + "," + str(point_arg7) + "," + str(SMGPointX) + "," +  str(SMGPointY) + "," +  str(SMGPointZ) + "," +  str(SMGPointLeftX) + "," +  str(SMGPointLeftY) + "," +  str(SMGPointLeftZ) + "," +  str(SMGPointRightX) + "," +  str(SMGPointRightY) + "," +  str(SMGPointRightZ) + "," +  str(count))
-                    count = count + 1
-
-            blenderCipher.close()
-        import subprocess
-        os.popen(("pyjmap tojmap smg ") + (bpy.path.abspath('//05_MapExport\\'))+MapName+('\\stage\\jmp\\Path\\CommonPathPointInfo.')+Path_ID + (" ") + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathPointInfo.')+Path_ID)
-
-        
-        
-        #xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-    blenderCipher.close() #CSV Datei schliessen
-
-    #Wandle CSV zu BCSV
-    import subprocess
-    os.popen(("pyjmap tojmap smg ") + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo ') + (bpy.path.abspath('//05_MapExport\\')+MapName+'\\stage\\jmp\\Path\\CommonPathInfo'))
 
 
 
@@ -5810,7 +6021,7 @@ class GalaxyMapOperator11(bpy.types.Operator): #Normal Object info apply
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -5820,6 +6031,14 @@ class GalaxyMapOperator11(bpy.types.Operator): #Normal Object info apply
         bpy.context.object["Layer"] = "Common"
         
         bpy.context.object.rotation_mode = 'XZY' #Richtiger Rotationsmodus
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
         
         return {'FINISHED'}
     
@@ -5860,7 +6079,7 @@ class GalaxyMapOperator12(bpy.types.Operator): #MapPart Object info apply
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -5871,6 +6090,15 @@ class GalaxyMapOperator12(bpy.types.Operator): #MapPart Object info apply
         bpy.context.object["Layer"] = "Common"
         
         bpy.context.object.rotation_mode = 'XZY' #Richtiger Rotationsmodus
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
+        
         return {'FINISHED'}
 
 
@@ -5912,7 +6140,7 @@ class GalaxyMapAddObject(bpy.types.Operator): #ADD Object
         ObjektName = bpy.context.workspace["Add this object"]
         print(ObjektName)
         
-        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD')
+        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD', radius=50)
         
         bpy.context.view_layer.objects.active.name = ObjektName
         #bpy.context.object["Object Name"] = ObjektName
@@ -5937,7 +6165,7 @@ class GalaxyMapAddObject(bpy.types.Operator): #ADD Object
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -5947,6 +6175,15 @@ class GalaxyMapAddObject(bpy.types.Operator): #ADD Object
         bpy.context.object["Layer"] = "Common"
         
         bpy.context.object.rotation_mode = 'XZY' #Richtiger Rotationsmodus
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
+        
         
         if AssetSearch == True:
         
@@ -6033,7 +6270,7 @@ class GalaxyMapAddMapPart(bpy.types.Operator): #ADD MapPart
         ObjektName = bpy.context.workspace["Add this object"]
         print(ObjektName)
         
-        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD')
+        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD', radius=50)
         
         bpy.context.view_layer.objects.active.name = ObjektName
         #bpy.context.object["Object Name"] = ObjektName
@@ -6067,7 +6304,7 @@ class GalaxyMapAddMapPart(bpy.types.Operator): #ADD MapPart
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -6078,6 +6315,14 @@ class GalaxyMapAddMapPart(bpy.types.Operator): #ADD MapPart
         bpy.context.object["Layer"] = "Common"
         
         bpy.context.object.rotation_mode = 'XZY' #Richtiger Rotationsmodus
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
         
         if AssetSearch == True:
             ### WIP - Linke Assets von anderen Blender Dateien ###    
@@ -6189,10 +6434,14 @@ def GalaxyMapAddGravity(ObjektName): #ADD Gravity
     
     name = ObjektName
     
-    bpy.ops.object.volume_add(align='WORLD')
+    #bpy.ops.object.volume_add(align='WORLD')
+    bpy.ops.object.empty_add(type='SPHERE', radius=100, align='WORLD')
     
     bpy.context.view_layer.objects.active.name = name
     #bpy.context.object["Object Name"] = name
+    
+    bpy.context.object.color = (0, 1, 0, 1)
+    
     bpy.context.object["Link ID"] = 0
     
     bpy.context.object["Range"] = 500.0
@@ -6288,8 +6537,7 @@ def GalaxyMapAddGravity(ObjektName): #ADD Gravity
         modifier.node_group = bpy.data.node_groups["GlobalPlaneGravity"] #Falls es nen ungueltigen Objektnamen nutzt
     
 
-    bpy.context.object.modifiers["GRAVITY"]["Input_2"] = float(500)
-
+    bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_2.value = float(500)
         
         
     #########################################################
@@ -6302,6 +6550,8 @@ def GalaxyMapAddGravity(ObjektName): #ADD Gravity
         obj = bpy.context.active_object # Erstellte Obj is the active one
         bpy.ops.collection.objects_remove_all()# Remove object from all collections not used in a scene
         bpy.data.collections['Gravities' + ZonePrefix].objects.link(obj)# add it to our specific collection
+        
+
         
         
         #return {'FINISHED'}
@@ -6324,10 +6574,13 @@ class GalaxyMapAddArea(bpy.types.Operator):
         AreaShapeNo = '0'
         print(name)
         
-        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD')
+        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD', radius=10)
 
         bpy.context.view_layer.objects.active.name = name
         #bpy.context.object["Object Name"] = name
+        
+        bpy.context.object.color = (0, 1, 1, 1)
+        
         bpy.context.object["Link ID"] = -1
         bpy.context.object["Obj_Arg0"] = -1
         bpy.context.object["Obj_Arg1"] = -1
@@ -6345,7 +6598,7 @@ class GalaxyMapAddArea(bpy.types.Operator):
         
         bpy.context.object["Linked Area ID"] = -1
         #bpy.context.object["Shape ID"] = AreaShapeNo
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -6355,6 +6608,15 @@ class GalaxyMapAddArea(bpy.types.Operator):
         bpy.context.object["Layer"] = "Common"
         
         bpy.context.object.rotation_mode = 'XZY' #Richtiger Rotationsmodus
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
+        
         
         ########################################### COLLECTION LINK
         
@@ -6439,12 +6701,15 @@ class GalaxyMapAddCamera(bpy.types.Operator):
         #AreaShapeNo = input("Enter Shape Form: ")
         AreaShapeNo = '0'
         
-        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD')
+        bpy.ops.object.empty_add(type='PLAIN_AXES', align='WORLD', radius=10)
         
         bpy.context.object.instance_type = 'COLLECTION'
 
         bpy.context.view_layer.objects.active.name = name
         #bpy.context.object["Object Name"] = name
+        
+        bpy.context.object.color = (1, 0, 0, 1)
+        
         bpy.context.object["Link ID"] = 0
         bpy.context.object["Camera ID"] = 0
         bpy.context.object["Obj_Arg1"] = -1
@@ -6704,10 +6969,11 @@ class GalaxyMapAddPath(bpy.types.Operator):
         else:
             AssetSearch = True
         
-        bpy.ops.curve.primitive_bezier_curve_add(radius=1, enter_editmode=False, align='WORLD')
+        bpy.ops.curve.primitive_bezier_curve_add(radius=100, enter_editmode=False, align='WORLD')
         
         bpy.context.object.data.name = str("X") #Pfad ID
         
+        bpy.context.object.color = (0, 0, 1, 1)
         
         bpy.context.view_layer.objects.active.name = "GalaxyPath"
         bpy.context.object["Name Alternative"] = ""
@@ -7216,7 +7482,7 @@ class GalaxyMap_AddObjProps(bpy.types.Operator):
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -7224,6 +7490,13 @@ class GalaxyMap_AddObjProps(bpy.types.Operator):
         bpy.context.object["Linked Object ID"] = -1
         bpy.context.object["Generator Object ID"] = -1
         bpy.context.object["Layer"] = "Common"
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
         return {'FINISHED'}
  
 class GalaxyMap_AddMapPartProps(bpy.types.Operator):
@@ -7263,7 +7536,7 @@ class GalaxyMap_AddMapPartProps(bpy.types.Operator):
         bpy.context.object["Cast Group ID"] = -1
         bpy.context.object["View Group ID"] = -1
         bpy.context.object["Model ID"] = -1
-        bpy.context.object["Path ID"] = -1
+        #bpy.context.object["Path ID"] = -1
         bpy.context.object["Clipping Group ID"] = -1
         bpy.context.object["Group ID"] = -1
         bpy.context.object["Cutscene Group ID"] = -1
@@ -7272,6 +7545,14 @@ class GalaxyMap_AddMapPartProps(bpy.types.Operator):
         bpy.context.object["Parent Object ID"] = -1
 
         bpy.context.object["Layer"] = "Common"
+        
+        
+        # Path NEU
+        obj = bpy.context.object
+        obj["Path ID"] = None
+        obj.id_properties_ui("Path ID").update(id_type='OBJECT')
+        
+        
         return {'FINISHED'} 
 
 ###LAYOUT -----------------------------------------------------
@@ -7290,10 +7571,10 @@ def get_selected_spline_pointid():
     obj = bpy.context.active_object
     if obj and obj.type == 'CURVE' and obj.data.splines:
         for spline in obj.data.splines:
-            for i, point in enumerate(spline.bezier_points):  # Für Bezier-Kurven
+            for i, point in enumerate(spline.bezier_points):  # Für Bezier
                 if point.select_control_point:
-                    return i  # Gibt den Index des gewählten Punktes zurück
-            for i, point in enumerate(spline.points):  # Für normale Splines
+                    return i  #Gibt Index des gewählten Punktes
+            for i, point in enumerate(spline.points):  #Für normalo Splines
                 if point.select:
                     return i
     return None
@@ -7418,7 +7699,7 @@ class LayoutSMGMapPanel(bpy.types.Panel):
         col = layout.column(align=True)  # Sorgt dafür, dass die Buttons direkt aufeinanderliegen
         col.operator("objecta.galaxymap_operator5", icon='ADD')  # New Zone
         col.operator("objectbla.galaxymap_operator9", icon='PLUS')  # New Galaxy
-        col.operator("objectbob.galaxymap_operator10", icon='RNA_ADD')  # New Mission
+        col.operator("objectbob.galaxymap_operator10", icon='EVENT_NDOF_BUTTON_PLUS')  # New Mission
 
 
         
@@ -7449,143 +7730,13 @@ class LayoutSMGMapPanel(bpy.types.Panel):
         row.scale_y = 1.2
         row.operator("objecttrala.galaxymap_operator13", icon='PREFERENCES') #add properties for empty object
 
-class LayoutSMGMapObjectPanel(bpy.types.Panel):
 
-
-    """Creates a Panel in the scene context of the properties editor"""
-    bl_label = "Object Settings"
-    bl_idname = "SCENE_GalaxyMapObject_layout" 
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Mario Galaxy"
-
-    def draw(self, context): #General Object
-    
-        obj = context.object
-        if obj is None:
-            layout.label(text="No Objekt selected")
-            return
-    
         
-        ### Initialize Name Slots for entering names:
-        if "Model ID" in bpy.context.object:
-            if not "RotateAccelType" in bpy.context.object:
-                layout = self.layout
-                scene = context.scene
-                
-                ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
-                
-                obj = context.object
-
-                if obj is None:
-                    layout.label(text="Kein Objekt ausgewählt")
-                    return
-                
-                if obj.instance_collection == None:
-                    #obj_name = (obj["Object Name"]) #Nehme Text aus der 'Object Name' property    
-                    #obj_name = obj.get("Object Name", "Unknown")
-                    obj_name = get_base_object_name(obj.name)
-
-                else:
-                    obj_name = (obj.instance_collection.name) #Nehme Namen der Collection als Objektnamen
-                    #obj_name = obj.get(instance_collection.name, "Unknown")
-                
-                #obj_name = obj.get("Object Name", "Unknown")
-                
-                display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
-                ##########
-                
-                layout.label(text=f"--- {display_name} ---")
-                layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
-                if bpy.context.workspace["Display Notes from SMG Database"] == True:
-                    if notes:
-                        import textwrap
-                        #layout.label(text="Notes:")
-                        #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
-                        
-                        layout.label(text="Notes:")
-                        box = layout.box()
-                        lines = notes.split("\n")
-                        #lines2= ArgInfo.split("\n")
-                        col = box.column(align=True)
-                        for line in lines:
-                            words = line.split()
-                            wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
-                            
-                            for wrapped_line in wrapped_lines:
-                                col.label(text=wrapped_line)
-                    
-
-                    
-                row = layout.row()
-                row.scale_y = 1.2
-                row = layout.prop(bpy.context.object, '["Layer"]')
-                
-                
-                layout.label(text="Settings")
-                col = layout.column(align=True)
-                col.prop(bpy.context.object, '["Link ID"]')
-                col.prop(bpy.context.object, '["Model ID"]')
-                col.prop(bpy.context.object, '["Path ID"]')
-                col.prop(bpy.context.object, '["Camera Set ID"]')
-                col.prop(bpy.context.object, '["Message ID"]')
-                col.prop(bpy.context.object, '["Speed Scale"]')
-                col.prop(bpy.context.object, '["Generator Object ID"]')
-                col.prop(bpy.context.object, '["Linked Object ID]')
-                col.prop(bpy.context.object, '["Linked MapParts ID"]')
-                
-
-                layout.label(text="Arguments")
-                col = layout.column(align=True)
-                for i in range(len(labels)):
-                    col.prop(obj, f'["Obj_Arg{i}"]', text=labels[i])
-                
-
-                
-                layout.label(text="Switches")
-                row = layout.row()
-                row.alignment = 'LEFT'
-                # Erste Spalte für die SW-Werte (größer)
-                col1 = row.column(align=True)
-                col1.scale_x = 2  # Macht die erste Spalte etwas größer
-                col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
-                col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
-                col1.prop(context.object, '["SW_A"]', text="SW_A")
-                col1.prop(context.object, '["SW_B"]', text="SW_B")
-                col1.prop(context.object, '["SW_AWAKE"]', text="SW_AWAKE")
-                col1.prop(context.object, '["SW_PARAM"]', text="SW_PARAM")
-
-                # Geteilte Spalten für Z und G
-                split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
-                col2 = split.column(align=True)
-                col2.scale_x = 1
-                col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
-                col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
-                col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
-                col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
-                col2.operator("galaxymap205.galaxyaddswitchawake", text="Z")
-                col2.operator("galaxymap206.galaxyaddswitchparam", text="Z")
-
-                col3 = split.column(align=True)
-                col3.scale_x = 0.004
-                col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
-                col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
-                col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
-                col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
-                col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
-                col3.operator("galaxymap306.galaxyaddswitchparamfull", text="G")
-
-
-                layout.label(text="Groups")
-                col = layout.column(align=True)
-                col.prop(bpy.context.object, '["Group ID"]')
-                col.prop(bpy.context.object, '["Clipping Group ID"]')
-                col.prop(bpy.context.object, '["View Group ID"]')
-                col.prop(bpy.context.object, '["Cutscene Group ID"]')
-                col.prop(bpy.context.object, '["Cast Group ID"]')
-
-#    def draw(self, context): #MapPart Object
-        if "RotateStopTime" in bpy.context.object:
+        
+def SMG_ObjLayoutStructure(self, context):
+    ### Initialize Name Slots for entering names:
+    if "Model ID" in bpy.context.object:
+        if not "RotateAccelType" in bpy.context.object:
             layout = self.layout
             scene = context.scene
             
@@ -7598,7 +7749,10 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
                 return
             
             if obj.instance_collection == None:
+                #obj_name = (obj["Object Name"]) #Nehme Text aus der 'Object Name' property    
+                #obj_name = obj.get("Object Name", "Unknown")
                 obj_name = get_base_object_name(obj.name)
+
             else:
                 obj_name = (obj.instance_collection.name) #Nehme Namen der Collection als Objektnamen
                 #obj_name = obj.get(instance_collection.name, "Unknown")
@@ -7607,6 +7761,7 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             
             display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
             ##########
+            
             layout.label(text=f"--- {display_name} ---")
             layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
             if bpy.context.workspace["Display Notes from SMG Database"] == True:
@@ -7618,7 +7773,7 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
                     layout.label(text="Notes:")
                     box = layout.box()
                     lines = notes.split("\n")
-                    
+                    #lines2= ArgInfo.split("\n")
                     col = box.column(align=True)
                     for line in lines:
                         words = line.split()
@@ -7626,42 +7781,34 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
                         
                         for wrapped_line in wrapped_lines:
                             col.label(text=wrapped_line)
+                
+
+                
             row = layout.row()
             row.scale_y = 1.2
             row = layout.prop(bpy.context.object, '["Layer"]')
             
             
-            layout.label(text="MapPart Settings")
+            layout.label(text="Settings")
             col = layout.column(align=True)
-            col.prop(bpy.context.object, '["MoveConditionType"]')
-            col.prop(bpy.context.object, '["RotateSpeed"]')
-            col.prop(bpy.context.object, '["RotateAngle"]')
-            col.prop(bpy.context.object, '["RotateAxis"]')
-            col.prop(bpy.context.object, '["RotateAccelType"]')
-            col.prop(bpy.context.object, '["RotateStopTime"]')
-            col.prop(bpy.context.object, '["RotateType"]')
-            col.prop(bpy.context.object, '["ShadowType]')
-            col.prop(bpy.context.object, '["SignMotionType"]')
-            col.prop(bpy.context.object, '["PressType"]')
-            col.prop(bpy.context.object, '["FarClip"]')
+            col.prop(bpy.context.object, '["Link ID"]')
+            col.prop(bpy.context.object, '["Model ID"]')
+            col.prop(bpy.context.object, '["Path ID"]')
+            col.prop(bpy.context.object, '["Camera Set ID"]')
+            col.prop(bpy.context.object, '["Message ID"]')
+            col.prop(bpy.context.object, '["Speed Scale"]')
+            col.prop(bpy.context.object, '["Generator Object ID"]')
+            col.prop(bpy.context.object, '["Linked Object ID"]')
+            col.prop(bpy.context.object, '["Linked MapParts ID"]')
             
-            # layout.label(text="Arguments")
-            # col = layout.column(align=True)
-            # col.prop(bpy.context.object, '["Obj_Arg0"]')
-            # col.prop(bpy.context.object, '["Obj_Arg1"]')
-            # col.prop(bpy.context.object, '["Obj_Arg2"]')
-            # col.prop(bpy.context.object, '["Obj_Arg3"]')
-            
-
 
             layout.label(text="Arguments")
-            
             col = layout.column(align=True)
             for i in range(len(labels)):
                 col.prop(obj, f'["Obj_Arg{i}"]', text=labels[i])
             
 
-
+            
             layout.label(text="Switches")
             row = layout.row()
             row.alignment = 'LEFT'
@@ -7694,18 +7841,7 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
             col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
             col3.operator("galaxymap306.galaxyaddswitchparamfull", text="G")
-            
-            layout.label(text="Settings")
-            col = layout.column(align=True)
-            col.prop(bpy.context.object, '["Link ID"]')
-            col.prop(bpy.context.object, '["Model ID"]')
-            col.prop(bpy.context.object, '["Path ID"]')
-            col.prop(bpy.context.object, '["Camera Set ID"]')
-            col.prop(bpy.context.object, '["Speed Scale"]')
-            col.prop(bpy.context.object, '["Parent Object ID"]')
-            col.prop(bpy.context.object, '["Linked Object ID]')
-            col.prop(bpy.context.object, '["Linked MapParts ID"]')
-            
+
 
             layout.label(text="Groups")
             col = layout.column(align=True)
@@ -7715,129 +7851,160 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             col.prop(bpy.context.object, '["Cutscene Group ID"]')
             col.prop(bpy.context.object, '["Cast Group ID"]')
 
+#    def draw(self, context): #MapPart Object
+    if "RotateStopTime" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
+        
+        obj = context.object
+
+        if obj is None:
+            layout.label(text="Kein Objekt ausgewählt")
+            return
+        
+        if obj.instance_collection == None:
+            obj_name = get_base_object_name(obj.name)
+        else:
+            obj_name = (obj.instance_collection.name) #Nehme Namen der Collection als Objektnamen
+            #obj_name = obj.get(instance_collection.name, "Unknown")
+        
+        #obj_name = obj.get("Object Name", "Unknown")
+        
+        display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
+        ##########
+        layout.label(text=f"--- {display_name} ---")
+        layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
+        if bpy.context.workspace["Display Notes from SMG Database"] == True:
+            if notes:
+                import textwrap
+                #layout.label(text="Notes:")
+                #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
+                
+                layout.label(text="Notes:")
+                box = layout.box()
+                lines = notes.split("\n")
+                
+                col = box.column(align=True)
+                for line in lines:
+                    words = line.split()
+                    wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
+                    
+                    for wrapped_line in wrapped_lines:
+                        col.label(text=wrapped_line)
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]')
+        
+        
+        layout.label(text="MapPart Settings")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["MoveConditionType"]')
+        col.prop(bpy.context.object, '["RotateSpeed"]')
+        col.prop(bpy.context.object, '["RotateAngle"]')
+        col.prop(bpy.context.object, '["RotateAxis"]')
+        col.prop(bpy.context.object, '["RotateAccelType"]')
+        col.prop(bpy.context.object, '["RotateStopTime"]')
+        col.prop(bpy.context.object, '["RotateType"]')
+        col.prop(bpy.context.object, '["ShadowType]')
+        col.prop(bpy.context.object, '["SignMotionType"]')
+        col.prop(bpy.context.object, '["PressType"]')
+        col.prop(bpy.context.object, '["FarClip"]')
+        
+        # layout.label(text="Arguments")
+        # col = layout.column(align=True)
+        # col.prop(bpy.context.object, '["Obj_Arg0"]')
+        # col.prop(bpy.context.object, '["Obj_Arg1"]')
+        # col.prop(bpy.context.object, '["Obj_Arg2"]')
+        # col.prop(bpy.context.object, '["Obj_Arg3"]')
+        
+
+
+        layout.label(text="Arguments")
+        
+        col = layout.column(align=True)
+        for i in range(len(labels)):
+            col.prop(obj, f'["Obj_Arg{i}"]', text=labels[i])
+        
+
+
+        layout.label(text="Switches")
+        row = layout.row()
+        row.alignment = 'LEFT'
+        # Erste Spalte für die SW-Werte (größer)
+        col1 = row.column(align=True)
+        col1.scale_x = 2  # Macht die erste Spalte etwas größer
+        col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
+        col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
+        col1.prop(context.object, '["SW_A"]', text="SW_A")
+        col1.prop(context.object, '["SW_B"]', text="SW_B")
+        col1.prop(context.object, '["SW_AWAKE"]', text="SW_AWAKE")
+        col1.prop(context.object, '["SW_PARAM"]', text="SW_PARAM")
+
+        # Geteilte Spalten für Z und G
+        split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
+        col2 = split.column(align=True)
+        col2.scale_x = 1
+        col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
+        col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
+        col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
+        col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
+        col2.operator("galaxymap205.galaxyaddswitchawake", text="Z")
+        col2.operator("galaxymap206.galaxyaddswitchparam", text="Z")
+
+        col3 = split.column(align=True)
+        col3.scale_x = 0.004
+        col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
+        col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
+        col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
+        col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
+        col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
+        col3.operator("galaxymap306.galaxyaddswitchparamfull", text="G")
+        
+        layout.label(text="Settings")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["Link ID"]')
+        col.prop(bpy.context.object, '["Model ID"]')
+        col.prop(bpy.context.object, '["Path ID"]')
+        col.prop(bpy.context.object, '["Camera Set ID"]')
+        col.prop(bpy.context.object, '["Speed Scale"]')
+        col.prop(bpy.context.object, '["Parent Object ID"]')
+        col.prop(bpy.context.object, '["Linked Object ID"]')
+        col.prop(bpy.context.object, '["Linked MapParts ID"]')
+        
+
+        layout.label(text="Groups")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["Group ID"]')
+        col.prop(bpy.context.object, '["Clipping Group ID"]')
+        col.prop(bpy.context.object, '["View Group ID"]')
+        col.prop(bpy.context.object, '["Cutscene Group ID"]')
+        col.prop(bpy.context.object, '["Cast Group ID"]')
+
 #    def draw(self, context): #Area
-        ### Initialize Name Slots for entering names:
-        if "Linked Area ID" in bpy.context.object:
-            if not "Power" in bpy.context.object:
-                if not "Interpolate In (Unused)" in bpy.context.object:
-                    layout = self.layout
-                    scene = context.scene
-                    
-                    ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
-                    
-                    obj = context.object
-
-                    if obj is None:
-                        layout.label(text="Kein Objekt ausgewählt")
-                        return
-                    
-                    #obj_name = obj.get("Object Name", "Unknown")
-                    obj_name = get_base_object_name(obj.name)
-                    
-                    display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
-                    ##########
-                    layout.label(text=f"--- {display_name} ---")
-                    
-                    layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
-                    if bpy.context.workspace["Display Notes from SMG Database"] == True:
-                        if notes:
-                            import textwrap
-                            #layout.label(text="Notes:")
-                            #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
-                            
-                            layout.label(text="Notes:")
-                            box = layout.box()
-                            lines = notes.split("\n")
-                            
-                            col = box.column(align=True)
-                            for line in lines:
-                                words = line.split()
-                                wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
-                                
-                                for wrapped_line in wrapped_lines:
-                                    col.label(text=wrapped_line)
-                    
-                    row = layout.row()
-                    row.scale_y = 1.2
-                    row = layout.prop(bpy.context.object, '["Layer"]')
-                    
-                    
-                    layout.label(text="Settings")
-                    row = layout.row()
-                    row.scale_y = 1.2
-                    row.operator("galaxymaplayout4.layoutstarter4", icon='MOD_LINEART') #change area shape
-                    col = layout.column(align=True) 
-                    col.prop(bpy.context.object, '["Link ID"]')
-                    col.prop(bpy.context.object, '["Path ID"]')
-                    col.prop(bpy.context.object, '["Priority"]')
-                    col.prop(bpy.context.object, '["Linked Area ID"]')
-                    col.prop(bpy.context.object, '["Linked Object ID"]')
-                    col.prop(bpy.context.object, '["Linked MapParts ID"]')
-                    
-                    # layout.label(text="Arguments")
-                    # col = layout.column(align=True) 
-                    # col.prop(bpy.context.object, '["Obj_Arg0"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg1"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg2"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg3"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg4"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg5"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg6"]')
-                    # col.prop(bpy.context.object, '["Obj_Arg7"]')
-                    
-
-                    layout.label(text="Arguments")
-                    
-                    col = layout.column(align=True)
-                    for i in range(len(labels)):
-                        col.prop(obj, f'["Obj_Arg{i}"]', text=labels[i])
-                    
-
-                    
-                    layout.label(text="Switches")
-                    row = layout.row()
-                    row.alignment = 'LEFT'
-                    # Erste Spalte für die SW-Werte (größer)
-                    col1 = row.column(align=True)
-                    col1.scale_x = 2  # Macht die erste Spalte etwas größer
-                    col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
-                    col1.prop(context.object, '["SW_A"]', text="SW_A")
-                    col1.prop(context.object, '["SW_B"]', text="SW_B")
-                    col1.prop(context.object, '["SW_AWAKE"]', text="SW_AWAKE")
-
-                    # Geteilte Spalten für Z und G
-                    split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
-                    col2 = split.column(align=True)
-                    col2.scale_x = 1
-                    col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
-                    col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
-                    col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
-                    col2.operator("galaxymap205.galaxyaddswitchawake", text="Z")
-
-                    col3 = split.column(align=True)
-                    col3.scale_x = 0.004
-                    col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
-                    col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
-                    col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
-                    col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
-                    
-                    layout.label(text="Groups")
-                    col = layout.column(align=True) 
-                    col.prop(bpy.context.object, '["Group ID"]')
-                    col.prop(bpy.context.object, '["Clipping Group ID"]')
-                    col.prop(bpy.context.object, '["Cutscene Group ID"]')
-
-#    def draw(self, context): #Camera Area
-        ### Initialize Name Slots for entering names:
-        if "Camera ID" in bpy.context.object:
-            if not "Entrance Type" in bpy.context.object:
+    ### Initialize Name Slots for entering names:
+    if "Linked Area ID" in bpy.context.object:
+        if not "Power" in bpy.context.object:
+            if not "Interpolate In (Unused)" in bpy.context.object:
                 layout = self.layout
                 scene = context.scene
                 
-                display_name, labels, notes = load_labels_from_xml("CameraArea", 8, False)
-                ##########
+                ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
                 
+                obj = context.object
+
+                if obj is None:
+                    layout.label(text="Kein Objekt ausgewählt")
+                    return
+                
+                #obj_name = obj.get("Object Name", "Unknown")
+                obj_name = get_base_object_name(obj.name)
+                
+                display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
+                ##########
                 layout.label(text=f"--- {display_name} ---")
+                
                 layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
                 if bpy.context.workspace["Display Notes from SMG Database"] == True:
                     if notes:
@@ -7868,17 +8035,31 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
                 row.operator("galaxymaplayout4.layoutstarter4", icon='MOD_LINEART') #change area shape
                 col = layout.column(align=True) 
                 col.prop(bpy.context.object, '["Link ID"]')
-                col.prop(bpy.context.object, '["Linked Area ID"]')
-                col.prop(bpy.context.object, '["Linked Object ID]')
-                col.prop(bpy.context.object, '["Linked MapParts ID"]')
-                col.prop(bpy.context.object, '["Validity"]')
-                
-                layout.label(text="Arguments")
-                col = layout.column(align=True) 
-                col.prop(bpy.context.object, '["Camera ID"]')
-                col.prop(bpy.context.object, '["Obj_Arg1"]')
+                col.prop(bpy.context.object, '["Path ID"]')
                 col.prop(bpy.context.object, '["Priority"]')
-                col.prop(bpy.context.object, '["Affected Contexts"]')
+                col.prop(bpy.context.object, '["Linked Area ID"]')
+                col.prop(bpy.context.object, '["Linked Object ID"]')
+                col.prop(bpy.context.object, '["Linked MapParts ID"]')
+                
+                # layout.label(text="Arguments")
+                # col = layout.column(align=True) 
+                # col.prop(bpy.context.object, '["Obj_Arg0"]')
+                # col.prop(bpy.context.object, '["Obj_Arg1"]')
+                # col.prop(bpy.context.object, '["Obj_Arg2"]')
+                # col.prop(bpy.context.object, '["Obj_Arg3"]')
+                # col.prop(bpy.context.object, '["Obj_Arg4"]')
+                # col.prop(bpy.context.object, '["Obj_Arg5"]')
+                # col.prop(bpy.context.object, '["Obj_Arg6"]')
+                # col.prop(bpy.context.object, '["Obj_Arg7"]')
+                
+
+                layout.label(text="Arguments")
+                
+                col = layout.column(align=True)
+                for i in range(len(labels)):
+                    col.prop(obj, f'["Obj_Arg{i}"]', text=labels[i])
+                
+
                 
                 layout.label(text="Switches")
                 row = layout.row()
@@ -7906,380 +8087,23 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
                 col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
                 col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
                 col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
-
-
-#    def draw(self, context): #Spawns
-        ### Initialize Name Slots for entering names:
-        if "Entrance Type" in bpy.context.object:
-            layout = self.layout
-            scene = context.scene
-            
-            display_name, labels, notes = load_labels_from_xml("Mario", 8, False)
-            ##########
-            
-            layout.label(text=f"--- {display_name} ---")
-            layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
-            if bpy.context.workspace["Display Notes from SMG Database"] == True:
-                if notes:
-                    import textwrap
-                    #layout.label(text="Notes:")
-                    #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
-                    
-                    layout.label(text="Notes:")
-                    box = layout.box()
-                    lines = notes.split("\n")
-                    
-                    col = box.column(align=True)
-                    for line in lines:
-                        words = line.split()
-                        wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
-                        
-                        for wrapped_line in wrapped_lines:
-                            col.label(text=wrapped_line)
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object, '["Layer"]')
-            
-            
-            layout.label(text="Settings")
-            col = layout.column(align=True) 
-            col.prop(bpy.context.object, '["Entrance Type"]')
-            col.prop(bpy.context.object, '["Spawn ID"]')
-            col.prop(bpy.context.object, '["Camera ID"]')
-            col.prop(bpy.context.object, '["Camera Set ID"]')
-
-#    def draw(self, context): #Cutscenes
-        ### Initialize Name Slots for entering names:
-        if "Cutscene Name" in bpy.context.object:
-            layout = self.layout
-            scene = context.scene
-            
-            ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
-            
-            obj = context.object
-
-            if obj is None:
-                layout.label(text="Kein Objekt ausgewählt")
-                return
-               
-            #obj_name = obj.get("Object Name", "Unknown")
-            obj_name = get_base_object_name(obj.name)
-            
-            display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
-            ##########
-            
-            layout.label(text=f"--- {display_name} ---")
-            layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
-            if bpy.context.workspace["Display Notes from SMG Database"] == True:
-                if notes:
-                    import textwrap
-                    #layout.label(text="Notes:")
-                    #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
-                    
-                    layout.label(text="Notes:")
-                    box = layout.box()
-                    lines = notes.split("\n")
-                    
-                    col = box.column(align=True)
-                    for line in lines:
-                        words = line.split()
-                        wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
-                        
-                        for wrapped_line in wrapped_lines:
-                            col.label(text=wrapped_line)
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object, '["Layer"]')
-            
-            layout.label(text="Switches")
-            row = layout.row()
-            row.alignment = 'LEFT'
-            # Erste Spalte für die SW-Werte (größer)
-            col1 = row.column(align=True)
-            col1.scale_x = 2  # Macht die erste Spalte etwas größer
-            col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
-            col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
-            col1.prop(context.object, '["SW_A"]', text="SW_A")
-            col1.prop(context.object, '["SW_B"]', text="SW_B")
-
-            # Geteilte Spalten für Z und G
-            split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
-            col2 = split.column(align=True)
-            col2.scale_x = 1
-            col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
-            col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
-            col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
-            col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
-
-            col3 = split.column(align=True)
-            col3.scale_x = 0.004
-            col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
-            col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
-            col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
-            col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
-
-            
-            layout.label(text="Settings")
-            col = layout.column(align=True) 
-            col.prop(bpy.context.object, '["Cutscene Name"]')
-            col.prop(bpy.context.object, '["Sheet Name"]')
-            col.prop(bpy.context.object, '["Skippable"]')
-            col.prop(bpy.context.object, '["Link ID"]')
-
-#    def draw(self, context): #Positions
-        ### Initialize Name Slots for entering names:
-        if "Position Name" in bpy.context.object:
-            layout = self.layout
-            scene = context.scene
-            
-            ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
-            
-            obj = context.object
-
-            if obj is None:
-                layout.label(text="Kein Objekt ausgewählt")
-                return
-              
-            #obj_name = obj.get("Object Name", "Unknown")
-            obj_name = get_base_object_name(obj.name)
-            
-            display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
-            ##########
-            
-            layout.label(text=f"--- {display_name} ---")
-            layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
-            if bpy.context.workspace["Display Notes from SMG Database"] == True:
-                if notes:
-                    import textwrap
-                    #layout.label(text="Notes:")
-                    #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
-                    
-                    layout.label(text="Notes:")
-                    box = layout.box()
-                    lines = notes.split("\n")
-                    
-                    col = box.column(align=True)
-                    for line in lines:
-                        words = line.split()
-                        wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
-                        
-                        for wrapped_line in wrapped_lines:
-                            col.label(text=wrapped_line)
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object, '["Layer"]')
-            
-            layout.label(text="Settings")
-            col = layout.column(align=True) 
-            col.prop(bpy.context.object, '["Position Name"]')
-            col.prop(bpy.context.object, '["Linked Object ID"]')
-            
-#    def draw(self, context): #Debug
-        ### Initialize Name Slots for entering names:
-        if "Link ID" in bpy.context.object:
-            if not "SW_APPEAR" in bpy.context.object:
-                layout = self.layout
-                scene = context.scene
-            
-            
-                row = layout.row()
-                row.scale_y = 1.2
-                row = layout.prop(bpy.context.object, '["Layer"]')
-            
-                layout.label(text="Settings")
-                row = layout.row()
-                row.scale_y = 1.2
-                row = layout.prop(bpy.context.object, '["Link ID"]')
-            
-#    def draw(self, context): #Paths
-        ### Initialize Name Slots for entering names:
-        if "PathArg0 (Posture Type)" in bpy.context.object:
-            layout = self.layout
-            scene = context.scene
-            
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object, '["Layer"]') #ID muss noch
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object, '["Usage"]')
-            
-            layout.label(text="Path Arguments")
-            col = layout.column(align=True)
-            col.prop(bpy.context.object, '["PathArg0 (Posture Type)"]', text="Posture Type")
-            col.prop(bpy.context.object, '["PathArg1 (Stop Motion Type)"]', text="Posture Type")
-            col.prop(bpy.context.object, '["PathArg2 (Guide Type)"]', text="Guide Type")
-            col.prop(bpy.context.object, '["PathArg3"]')
-            col.prop(bpy.context.object, '["PathArg4 (Initial Position Type)"]', text="Initial Position Type")
-            col.prop(bpy.context.object, '["PathArg5"]')
-            col.prop(bpy.context.object, '["PathArg6"]')
-            col.prop(bpy.context.object, '["PathArg7"]')
-            
-            layout.label(text="Point Settings")
-            # row = layout.row()
-            # row.scale_y = 1.2
-            # row.operator("galaxymap77.galaxyaddpathsetup", icon='MOD_LINEART')
-            
-            point, spline_type = get_selected_spline_point()
-            if point:
-                index = get_selected_spline_pointid()
-                if index is not None:
-                    layout.label(text=f"[ ID: {index}] ")
-                # Radius Berechnung
-                PointStopArg = -1 if point.radius >= 1.0 else round(float(point.radius) * 10000)  #point.radius * 1000
-                PointSpeedArg = int(round((math.degrees(point.tilt))))
                 
+                layout.label(text="Groups")
+                col = layout.column(align=True) 
+                col.prop(bpy.context.object, '["Group ID"]')
+                col.prop(bpy.context.object, '["Clipping Group ID"]')
+                col.prop(bpy.context.object, '["Cutscene Group ID"]')
 
-                if str(index) in context.object.modifiers:
-                    if bpy.context.object.modifiers[str(index)]["Input_10"] == 0:
-                        col = layout.column(align=True)
-                        col.label(text="Speed:")
-                        split = layout.split() #Splitte Rows
-                        col = split.column(align=True)
-                        col.prop(point, "tilt", text="Movement Speed", icon="SORTTIME")
-                        col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
-                        col = split.column(align=True)
-                        col.label(text=f"Speed: {PointSpeedArg}")
-                        col.label(text=f"Stop: {PointStopArg}")
-                        col = layout.column(align=True)
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_4"]', icon="SORTTIME", text="Acceleration Time")
-
-                        col.label(text="Rotation:")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_5"]', text="Speed", icon="MOD_TIME")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_6"]', text="Angle", icon="TRACKING_REFINE_FORWARDS")
-                        split = layout.split() #Splitte Rows
-                        col = split.column(align=True)
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_7"]', text="Axis", icon="CON_ROTLIMIT")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_9"]', text="Type", icon="TRACKING_BACKWARDS")
-                        col = split.column(align=True)
-                        if bpy.context.object.modifiers[str(index)]["Input_7"] == 0:
-                            col.label(text=f"X Axis")
-                        else:
-                            if bpy.context.object.modifiers[str(index)]["Input_7"] == 1:
-                                col.label(text=f"Y Axis")
-                            else:
-                                if bpy.context.object.modifiers[str(index)]["Input_7"] == 2:
-                                    col.label(text=f"Z Axis")
-                                else:
-                                    col.label(text=f"Axis not set")
-                        if bpy.context.object.modifiers[str(index)]["Input_9"] == -1:
-                            col.label(text=f"Stop and Rotate")
-                        else:
-                            if bpy.context.object.modifiers[str(index)]["Input_9"] == 1:
-                                col.label(text=f"Rotate between points")
-                            else:
-                                col.label(text=f"Tyoe not set")
-                        col = layout.column(align=True)
-                        row = layout.row()
-                        row.scale_y = 1.2
-                        row.prop(bpy.context.object.modifiers[str(index)], '["Input_10"]', text="Speed Type [Speed]", icon="TRACKING_CLEAR_FORWARDS")
-                    else: #1
-                        col = layout.column(align=True)
-                        col.label(text="Speed:")
-                        split = layout.split() #Splitte Rows
-                        col = split.column(align=True)
-                        col.prop(point, "tilt", text="Movement Time", icon="SORTTIME")
-                        col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
-                        col = split.column(align=True)
-                        col.label(text=f"Frames: {PointSpeedArg}")
-                        col.label(text=f"Stop: {PointStopArg}")
-                        col = layout.column(align=True)
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_4"]', icon="SORTTIME", text="Acceleration Time")
-                        col.label(text="Rotation:")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_5"]', text="Time", icon="MOD_TIME")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_6"]', text="Angle", icon="TRACKING_REFINE_FORWARDS")
-                        split = layout.split() #Splitte Rows
-                        col = split.column(align=True)
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_7"]', text="Axis", icon="CON_ROTLIMIT")
-                        col.prop(bpy.context.object.modifiers[str(index)], '["Input_9"]', text="Type", icon="TRACKING_BACKWARDS")
-                        col = split.column(align=True)
-                        if bpy.context.object.modifiers[str(index)]["Input_7"] == 0:
-                            col.label(text=f"X Axis")
-                        else:
-                            if bpy.context.object.modifiers[str(index)]["Input_7"] == 1:
-                                col.label(text=f"Y Axis")
-                            else:
-                                if bpy.context.object.modifiers[str(index)]["Input_7"] == 2:
-                                    col.label(text=f"Z Axis")
-                                else:
-                                    col.label(text=f"Axis not set")
-                        if bpy.context.object.modifiers[str(index)]["Input_9"] == -1:
-                            col.label(text=f"Stop and Rotate")
-                        else:
-                            if bpy.context.object.modifiers[str(index)]["Input_9"] == 1:
-                                col.label(text=f"Rotate between points")
-                            else:
-                                col.label(text=f"Tyoe not set")
-                        col = layout.column(align=True)
-                        row = layout.row()
-                        row.scale_y = 1.2
-                        row.prop(bpy.context.object.modifiers[str(index)], '["Input_10"]', text="Speed Type [Time]", icon="TRACKING_CLEAR_FORWARDS")
-                else:
-                    col = layout.column(align=True)
-                    split = layout.split() #Splitte Rows
-                    col = split.column(align=True)
-                    col.prop(point, "tilt", text="Speed", icon="SORTTIME")
-                    col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
-                    col = split.column(align=True)
-                    col.label(text=f"Result: {PointSpeedArg}")
-                    col.label(text=f"Result: {PointStopArg}")
-                    layout.label(text="")
-                    row = layout.row()
-                    row.scale_y = 1.2
-                    row.operator("galaxymap77.galaxyaddpathsetup", icon='MOD_LINEART', text="Add complex point settings")
-                #col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_3"]', text="Distance")
-                
-
-            else:
-                layout.label(text="No Point Selected")
-            
-
- #Gravity
-        ### Initialize Name Slots for entering names:
-        if "Inverse" in bpy.context.object:
+#    def draw(self, context): #Camera Area
+    ### Initialize Name Slots for entering names:
+    if "Camera ID" in bpy.context.object:
+        if not "Entrance Type" in bpy.context.object:
             layout = self.layout
             scene = context.scene
             
-            ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
-            
-            obj = context.object
-
-            if obj is None:
-                layout.label(text="Kein Objekt ausgewählt")
-                return
-            
-            #obj_name = obj.get("Object Name", "Unknown")
-            
-            obj_name = obj.modifiers["GRAVITY"].node_group.name
-            if obj.modifiers["GRAVITY"].node_group.name == "GlobalPlaneGravity":
-				#Sphere
-                if obj.modifiers["GRAVITY"]["Input_10"] == 0:
-                    if obj.modifiers["GRAVITY"]["Input_11"] == 0:
-                        obj_name = "GlobalPlaneGravity"
-                    else:
-                        obj_name = "ZeroGravitySphere"
-				#Cube
-                if obj.modifiers["GRAVITY"]["Input_10"] == 1:
-                    if obj.modifiers["GRAVITY"]["Input_11"] == 0:
-                        obj_name = "GlobalPlaneGravityInBox"
-                    else:
-                        obj_name = "ZeroGravityBox"
-				#Cylinder
-                if obj.modifiers["GRAVITY"]["Input_10"] == 2:
-                    if obj.modifiers["GRAVITY"]["Input_11"] == 0:
-                        obj_name = "GlobalPlaneGravityInCylinder"
-                    else:
-                        obj_name = "ZeroGravityCylinder"
-            
-            display_name, labels, notes = load_labels_from_xml(obj_name, 4, True)
-            
+            display_name, labels, notes = load_labels_from_xml("CameraArea", 8, False)
             ##########
-                        
+            
             layout.label(text=f"--- {display_name} ---")
             layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
             if bpy.context.workspace["Display Notes from SMG Database"] == True:
@@ -8306,46 +8130,22 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             
             
             layout.label(text="Settings")
-            col = layout.column(align=True)
+            row = layout.row()
+            row.scale_y = 1.2
+            row.operator("galaxymaplayout4.layoutstarter4", icon='MOD_LINEART') #change area shape
+            col = layout.column(align=True) 
             col.prop(bpy.context.object, '["Link ID"]')
-            col.prop(bpy.context.object, '["Path ID"]')
             col.prop(bpy.context.object, '["Linked Area ID"]')
-            col.prop(bpy.context.object, '["Linked Object ID]')
+            col.prop(bpy.context.object, '["Linked Object ID"]')
             col.prop(bpy.context.object, '["Linked MapParts ID"]')
+            col.prop(bpy.context.object, '["Validity"]')
             
-            layout.label(text="Gravity Settings")
-            col = layout.column(align=True)
-            col.prop(bpy.context.object, '["Power"]')
+            layout.label(text="Arguments")
+            col = layout.column(align=True) 
+            col.prop(bpy.context.object, '["Camera ID"]')
+            col.prop(bpy.context.object, '["Obj_Arg1"]')
             col.prop(bpy.context.object, '["Priority"]')
-            col.prop(bpy.context.object, '["Inverse"]')
-            col.prop(bpy.context.object, '["Type"]')
-            col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_2"]', text="Range")
-            col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_3"]', text="Distance")
-            
-            col = layout.column(align=True)
-            for i in range(len(labels)):
-                inputbla = i + 4
-                col.prop(obj.modifiers["GRAVITY"], f'["Input_{inputbla}"]', text=labels[i])
-            
-            
-            
-            col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_8"]', text="Scale")
-            
-            if obj.modifiers["GRAVITY"].node_group.name == "GlobalWireGravity":
-                col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_9"]', text="Path ID")
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_10"]', text="Shape (Only planar)")
-            
-            row = layout.row()
-            row.scale_y = 1.2
-            row = layout.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_11"]', text="Zero Gravity? (Only planar)")
-            
-            
-            
-
-            
+            col.prop(bpy.context.object, '["Affected Contexts"]')
             
             layout.label(text="Switches")
             row = layout.row()
@@ -8354,7 +8154,6 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             col1 = row.column(align=True)
             col1.scale_x = 2  # Macht die erste Spalte etwas größer
             col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
-            col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
             col1.prop(context.object, '["SW_A"]', text="SW_A")
             col1.prop(context.object, '["SW_B"]', text="SW_B")
             col1.prop(context.object, '["SW_AWAKE"]', text="SW_AWAKE")
@@ -8364,7 +8163,6 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             col2 = split.column(align=True)
             col2.scale_x = 1
             col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
-            col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
             col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
             col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
             col2.operator("galaxymap205.galaxyaddswitchawake", text="Z")
@@ -8372,19 +8170,557 @@ class LayoutSMGMapObjectPanel(bpy.types.Panel):
             col3 = split.column(align=True)
             col3.scale_x = 0.004
             col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
-            col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
             col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
             col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
             col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
+
+
+#    def draw(self, context): #Spawns
+    ### Initialize Name Slots for entering names:
+    if "Entrance Type" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        display_name, labels, notes = load_labels_from_xml("Mario", 8, False)
+        ##########
+        
+        layout.label(text=f"--- {display_name} ---")
+        layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
+        if bpy.context.workspace["Display Notes from SMG Database"] == True:
+            if notes:
+                import textwrap
+                #layout.label(text="Notes:")
+                #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
+                
+                layout.label(text="Notes:")
+                box = layout.box()
+                lines = notes.split("\n")
+                
+                col = box.column(align=True)
+                for line in lines:
+                    words = line.split()
+                    wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
+                    
+                    for wrapped_line in wrapped_lines:
+                        col.label(text=wrapped_line)
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]')
+        
+        
+        layout.label(text="Settings")
+        col = layout.column(align=True) 
+        col.prop(bpy.context.object, '["Entrance Type"]')
+        col.prop(bpy.context.object, '["Spawn ID"]')
+        col.prop(bpy.context.object, '["Camera ID"]')
+        col.prop(bpy.context.object, '["Camera Set ID"]')
+
+#    def draw(self, context): #Cutscenes
+    ### Initialize Name Slots for entering names:
+    if "Cutscene Name" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
+        
+        obj = context.object
+
+        if obj is None:
+            layout.label(text="Kein Objekt ausgewählt")
+            return
+           
+        #obj_name = obj.get("Object Name", "Unknown")
+        obj_name = get_base_object_name(obj.name)
+        
+        display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
+        ##########
+        
+        layout.label(text=f"--- {display_name} ---")
+        layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
+        if bpy.context.workspace["Display Notes from SMG Database"] == True:
+            if notes:
+                import textwrap
+                #layout.label(text="Notes:")
+                #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
+                
+                layout.label(text="Notes:")
+                box = layout.box()
+                lines = notes.split("\n")
+                
+                col = box.column(align=True)
+                for line in lines:
+                    words = line.split()
+                    wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
+                    
+                    for wrapped_line in wrapped_lines:
+                        col.label(text=wrapped_line)
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]')
+        
+        layout.label(text="Switches")
+        row = layout.row()
+        row.alignment = 'LEFT'
+        # Erste Spalte für die SW-Werte (größer)
+        col1 = row.column(align=True)
+        col1.scale_x = 2  # Macht die erste Spalte etwas größer
+        col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
+        col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
+        col1.prop(context.object, '["SW_A"]', text="SW_A")
+        col1.prop(context.object, '["SW_B"]', text="SW_B")
+
+        # Geteilte Spalten für Z und G
+        split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
+        col2 = split.column(align=True)
+        col2.scale_x = 1
+        col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
+        col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
+        col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
+        col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
+
+        col3 = split.column(align=True)
+        col3.scale_x = 0.004
+        col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
+        col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
+        col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
+        col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
+
+        
+        layout.label(text="Settings")
+        col = layout.column(align=True) 
+        col.prop(bpy.context.object, '["Cutscene Name"]')
+        col.prop(bpy.context.object, '["Sheet Name"]')
+        col.prop(bpy.context.object, '["Skippable"]')
+        col.prop(bpy.context.object, '["Link ID"]')
+
+#    def draw(self, context): #Positions
+    ### Initialize Name Slots for entering names:
+    if "Position Name" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
+        
+        obj = context.object
+
+        if obj is None:
+            layout.label(text="Kein Objekt ausgewählt")
+            return
+          
+        #obj_name = obj.get("Object Name", "Unknown")
+        obj_name = get_base_object_name(obj.name)
+        
+        display_name, labels, notes = load_labels_from_xml(obj_name, 8, False)
+        ##########
+        
+        layout.label(text=f"--- {display_name} ---")
+        layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
+        if bpy.context.workspace["Display Notes from SMG Database"] == True:
+            if notes:
+                import textwrap
+                #layout.label(text="Notes:")
+                #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
+                
+                layout.label(text="Notes:")
+                box = layout.box()
+                lines = notes.split("\n")
+                
+                col = box.column(align=True)
+                for line in lines:
+                    words = line.split()
+                    wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
+                    
+                    for wrapped_line in wrapped_lines:
+                        col.label(text=wrapped_line)
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]')
+        
+        layout.label(text="Settings")
+        col = layout.column(align=True) 
+        col.prop(bpy.context.object, '["Position Name"]')
+        col.prop(bpy.context.object, '["Linked Object ID"]')
+        
+#    def draw(self, context): #Debug
+    ### Initialize Name Slots for entering names:
+    if "Link ID" in bpy.context.object:
+        if not "SW_APPEAR" in bpy.context.object:
+            layout = self.layout
+            scene = context.scene
+        
+        
+            row = layout.row()
+            row.scale_y = 1.2
+            row = layout.prop(bpy.context.object, '["Layer"]')
+        
+            layout.label(text="Settings")
+            row = layout.row()
+            row.scale_y = 1.2
+            row = layout.prop(bpy.context.object, '["Link ID"]')
+        
+#    def draw(self, context): #Paths
+    ### Initialize Name Slots for entering names:
+    if "PathArg0 (Posture Type)" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]') #ID muss noch
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Usage"]')
+        
+        layout.label(text="Path Arguments")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["PathArg0 (Posture Type)"]', text="Posture Type")
+        col.prop(bpy.context.object, '["PathArg1 (Stop Motion Type)"]', text="Posture Type")
+        col.prop(bpy.context.object, '["PathArg2 (Guide Type)"]', text="Guide Type")
+        col.prop(bpy.context.object, '["PathArg3"]')
+        col.prop(bpy.context.object, '["PathArg4 (Initial Position Type)"]', text="Initial Position Type")
+        col.prop(bpy.context.object, '["PathArg5"]')
+        col.prop(bpy.context.object, '["PathArg6"]')
+        col.prop(bpy.context.object, '["PathArg7"]')
+        
+        layout.label(text="Point Settings")
+        # row = layout.row()
+        # row.scale_y = 1.2
+        # row.operator("galaxymap77.galaxyaddpathsetup", icon='MOD_LINEART')
+        
+        point, spline_type = get_selected_spline_point()
+        if point:
+            index = get_selected_spline_pointid()
+            if index is not None:
+                layout.label(text=f"[ ID: {index}] ")
+            # Radius Berechnung
+            PointStopArg = -1 if point.radius >= 1.0 else round(float(point.radius) * 10000)  #point.radius * 1000
+            PointSpeedArg = int(round((math.degrees(point.tilt))))
             
-            layout.label(text="Groups")
-            col = layout.column(align=True)
-            col.prop(bpy.context.object, '["Group ID"]')
-            col.prop(bpy.context.object, '["Clipping Group ID"]')
-            col.prop(bpy.context.object, '["Cutscene Group ID"]')
+
+            if str(index) in context.object.modifiers:
+                if bpy.context.object.modifiers[str(index)]["Input_10"] == 0:
+                    col = layout.column(align=True)
+                    col.label(text="Speed:")
+                    split = layout.split() #Splitte Rows
+                    col = split.column(align=True)
+                    col.prop(point, "tilt", text="Movement Speed", icon="SORTTIME")
+                    col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
+                    col = split.column(align=True)
+                    col.label(text=f"Speed: {PointSpeedArg}")
+                    col.label(text=f"Stop: {PointStopArg}")
+                    col = layout.column(align=True)
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_4"]', icon="SORTTIME", text="Acceleration Time")
+
+                    col.label(text="Rotation:")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_5"]', text="Speed", icon="MOD_TIME")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_6"]', text="Angle", icon="TRACKING_REFINE_FORWARDS")
+                    split = layout.split() #Splitte Rows
+                    col = split.column(align=True)
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_7"]', text="Axis", icon="CON_ROTLIMIT")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_9"]', text="Type", icon="TRACKING_BACKWARDS")
+                    col = split.column(align=True)
+                    if bpy.context.object.modifiers[str(index)]["Input_7"] == 0:
+                        col.label(text=f"X Axis")
+                    else:
+                        if bpy.context.object.modifiers[str(index)]["Input_7"] == 1:
+                            col.label(text=f"Y Axis")
+                        else:
+                            if bpy.context.object.modifiers[str(index)]["Input_7"] == 2:
+                                col.label(text=f"Z Axis")
+                            else:
+                                col.label(text=f"Axis not set")
+                    if bpy.context.object.modifiers[str(index)]["Input_9"] == -1:
+                        col.label(text=f"Stop and Rotate")
+                    else:
+                        if bpy.context.object.modifiers[str(index)]["Input_9"] == 1:
+                            col.label(text=f"Rotate between points")
+                        else:
+                            col.label(text=f"Tyoe not set")
+                    col = layout.column(align=True)
+                    row = layout.row()
+                    row.scale_y = 1.2
+                    row.prop(bpy.context.object.modifiers[str(index)], '["Input_10"]', text="Speed Type [Speed]", icon="TRACKING_CLEAR_FORWARDS")
+                else: #1
+                    col = layout.column(align=True)
+                    col.label(text="Speed:")
+                    split = layout.split() #Splitte Rows
+                    col = split.column(align=True)
+                    col.prop(point, "tilt", text="Movement Time", icon="SORTTIME")
+                    col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
+                    col = split.column(align=True)
+                    col.label(text=f"Frames: {PointSpeedArg}")
+                    col.label(text=f"Stop: {PointStopArg}")
+                    col = layout.column(align=True)
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_4"]', icon="SORTTIME", text="Acceleration Time")
+                    col.label(text="Rotation:")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_5"]', text="Time", icon="MOD_TIME")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_6"]', text="Angle", icon="TRACKING_REFINE_FORWARDS")
+                    split = layout.split() #Splitte Rows
+                    col = split.column(align=True)
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_7"]', text="Axis", icon="CON_ROTLIMIT")
+                    col.prop(bpy.context.object.modifiers[str(index)], '["Input_9"]', text="Type", icon="TRACKING_BACKWARDS")
+                    col = split.column(align=True)
+                    if bpy.context.object.modifiers[str(index)]["Input_7"] == 0:
+                        col.label(text=f"X Axis")
+                    else:
+                        if bpy.context.object.modifiers[str(index)]["Input_7"] == 1:
+                            col.label(text=f"Y Axis")
+                        else:
+                            if bpy.context.object.modifiers[str(index)]["Input_7"] == 2:
+                                col.label(text=f"Z Axis")
+                            else:
+                                col.label(text=f"Axis not set")
+                    if bpy.context.object.modifiers[str(index)]["Input_9"] == -1:
+                        col.label(text=f"Stop and Rotate")
+                    else:
+                        if bpy.context.object.modifiers[str(index)]["Input_9"] == 1:
+                            col.label(text=f"Rotate between points")
+                        else:
+                            col.label(text=f"Tyoe not set")
+                    col = layout.column(align=True)
+                    row = layout.row()
+                    row.scale_y = 1.2
+                    row.prop(bpy.context.object.modifiers[str(index)], '["Input_10"]', text="Speed Type [Time]", icon="TRACKING_CLEAR_FORWARDS")
+            else:
+                col = layout.column(align=True)
+                split = layout.split() #Splitte Rows
+                col = split.column(align=True)
+                col.prop(point, "tilt", text="Speed", icon="SORTTIME")
+                col.prop(point, "radius", text="Stop Time", icon="TRACKING_CLEAR_FORWARDS")
+                col = split.column(align=True)
+                col.label(text=f"Result: {PointSpeedArg}")
+                col.label(text=f"Result: {PointStopArg}")
+                layout.label(text="")
+                row = layout.row()
+                row.scale_y = 1.2
+                row.operator("galaxymap77.galaxyaddpathsetup", icon='MOD_LINEART', text="Add complex point settings")
+            #col.prop(bpy.context.object.modifiers["GRAVITY"], '["Input_3"]', text="Distance")
+            
+
+        else:
+            layout.label(text="No Point Selected")
+        
+
+#Gravity
+    ### Initialize Name Slots for entering names:
+    if "Inverse" in bpy.context.object:
+        layout = self.layout
+        scene = context.scene
+        
+        ### ARGUMENT NAMEN AUS OBJEKT DATABASE NEHMEN
+        
+        obj = context.object
+
+        if obj is None:
+            layout.label(text="Kein Objekt ausgewählt")
+            return
+        
+        #obj_name = obj.get("Object Name", "Unknown")  obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 0:
+        
+        obj_name = obj.modifiers["GRAVITY"].node_group.name
+        if obj.modifiers["GRAVITY"].node_group.name == "GlobalPlaneGravity":
+            #Sphere
+            if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 0:
+                if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
+                    obj_name = "GlobalPlaneGravity"
+                else:
+                    obj_name = "ZeroGravitySphere"
+            #Cube
+            if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 1:
+                if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
+                    obj_name = "GlobalPlaneGravityInBox"
+                else:
+                    obj_name = "ZeroGravityBox"
+            #Cylinder
+            if obj.modifiers["GRAVITY"].properties.inputs.Input_10.value == 2:
+                if obj.modifiers["GRAVITY"].properties.inputs.Input_11.value == 0:
+                    obj_name = "GlobalPlaneGravityInCylinder"
+                else:
+                    obj_name = "ZeroGravityCylinder"
+        
+        display_name, labels, notes = load_labels_from_xml(obj_name, 4, True)
+        
+        ##########
+                    
+        layout.label(text=f"--- {display_name} ---")
+        layout.prop(bpy.context.workspace, '["Display Notes from SMG Database"]')
+        if bpy.context.workspace["Display Notes from SMG Database"] == True:
+            if notes:
+                import textwrap
+                #layout.label(text="Notes:")
+                #layout.box().label(text=notes, icon='INFO')  # Fügt einen Rahmen um den Notiztext
+                
+                layout.label(text="Notes:")
+                box = layout.box()
+                lines = notes.split("\n")
+                
+                col = box.column(align=True)
+                for line in lines:
+                    words = line.split()
+                    wrapped_lines = [" ".join(words[i:i+9]) for i in range(0, len(words), 9)]
+                    
+                    for wrapped_line in wrapped_lines:
+                        col.label(text=wrapped_line)
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object, '["Layer"]')
+        
+        
+        layout.label(text="Settings")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["Link ID"]')
+        col.prop(bpy.context.object, '["Path ID"]')
+        col.prop(bpy.context.object, '["Linked Area ID"]')
+        col.prop(bpy.context.object, '["Linked Object ID"]')
+        col.prop(bpy.context.object, '["Linked MapParts ID"]')
+        
+        layout.label(text="Gravity Settings")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["Power"]')
+        col.prop(bpy.context.object, '["Priority"]')
+        col.prop(bpy.context.object, '["Inverse"]')
+        #col.prop(bpy.context.object, '["Type"]')
+        col.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_2, '["value"]', text="Range")
+        col.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_3, '["value"]', text="Distance")
+        
+        col = layout.column(align=True)
+        # for i in range(len(labels)):
+            # inputbla = i + 4
+            # #col.prop(obj.modifiers["GRAVITY"], f'["Input_{inputbla}"]', text=labels[i])
+            # #col.prop(obj.modifiers["GRAVITY"].properties.inputs.Input_ + inputbla, '["value"]', text=labels[i]) fuck you
+        
+        for i, label in enumerate(labels):
+          # Berechnet die korrekte Input-Nummer (z.B. 4, 5, 6...)
+          input_number = i + 4
+
+          # Erstellt den exakten Namen der Eigenschaft als String (z.B. "Input_4")
+          input_name = f"Input_{input_number}"
+
+          # Holt die Eigenschaft dynamisch aus dem "inputs"-Objekt
+          input_field = getattr(obj.modifiers["GRAVITY"].properties.inputs, input_name)
+
+          # Zeichnet die Eigenschaft im Layout
+          col.prop(input_field, '["value"]', text=label)
+
+        
+        
+        
+        col.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_8, '["value"]', text="Scale")
+        
+        if obj.modifiers["GRAVITY"].node_group.name == "GlobalWireGravity":
+            col.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_9, '["value"]', text="Path ID")
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_10, '["value"]', text="Shape (Only planar)")
+        
+        row = layout.row()
+        row.scale_y = 1.2
+        row = layout.prop(bpy.context.object.modifiers["GRAVITY"].properties.inputs.Input_11, '["value"]', text="Zero Gravity? (Only planar)")
+        
+        
+        
+
+        
+        
+        layout.label(text="Switches")
+        row = layout.row()
+        row.alignment = 'LEFT'
+        # Erste Spalte für die SW-Werte (größer)
+        col1 = row.column(align=True)
+        col1.scale_x = 2  # Macht die erste Spalte etwas größer
+        col1.prop(context.object, '["SW_APPEAR"]', text="SW_APPEAR")
+        col1.prop(context.object, '["SW_DEAD"]', text="SW_DEAD")
+        col1.prop(context.object, '["SW_A"]', text="SW_A")
+        col1.prop(context.object, '["SW_B"]', text="SW_B")
+        col1.prop(context.object, '["SW_AWAKE"]', text="SW_AWAKE")
+
+        # Geteilte Spalten für Z und G
+        split = row.split(factor=0.35)  # Teilt den verbleibenden Platz
+        col2 = split.column(align=True)
+        col2.scale_x = 1
+        col2.operator("galaxymap203.galaxyaddswitchappear", text="Z")
+        col2.operator("galaxymap204.galaxyaddswitchdead", text="Z")
+        col2.operator("galaxymap201.galaxyaddswitcha", text="Z")
+        col2.operator("galaxymap202.galaxyaddswitchb", text="Z")
+        col2.operator("galaxymap205.galaxyaddswitchawake", text="Z")
+
+        col3 = split.column(align=True)
+        col3.scale_x = 0.004
+        col3.operator("galaxymap303.galaxyaddswitchappearfull", text="G")
+        col3.operator("galaxymap304.galaxyaddswitchdeadfull", text="G")
+        col3.operator("galaxymap301.galaxyaddswitchafull", text="G")
+        col3.operator("galaxymap302.galaxyaddswitchbfull", text="G")
+        col3.operator("galaxymap305.galaxyaddswitchawakefull", text="G")
+        
+        layout.label(text="Groups")
+        col = layout.column(align=True)
+        col.prop(bpy.context.object, '["Group ID"]')
+        col.prop(bpy.context.object, '["Clipping Group ID"]')
+        col.prop(bpy.context.object, '["Cutscene Group ID"]')
 
 
+    else:
+        layout = self.layout
+        scene = context.scene
+        row = layout.row()
+        row.label(text="No guilty Galaxy Objekt selected", icon='QUESTION')
+        row = layout.row()
+        row.scale_y = 1.2
+        row.operator("objecttrala.galaxymap_operator13", icon='PREFERENCES') #add properties for empty object
 
+
+class LayoutSMGMapObjectPanel_VIEW3D(bpy.types.Panel):
+
+
+    """Creates a Panel in the scene context of the properties editor"""
+    bl_label = "Object Settings"
+    bl_idname = "SCENE_GalaxyMapObject_layout_view3d" 
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Mario Galaxy"
+
+    def draw(self, context): #General Object
+    
+        obj = context.object
+        if obj is None:
+            layout = self.layout
+            row = layout.row()
+            row.label(text="TEST No Galaxy Objekt selected", icon='QUESTION')
+            print("wtf")
+            return
+        else:
+            SMG_ObjLayoutStructure(self, context)
+
+class LayoutSMGMapObjectPanel_PROPERTIES(bpy.types.Panel):
+
+
+    """Creates a Panel in the scene context of the properties editor"""
+    bl_label = "Mario Galaxy - Object Settings"
+    bl_idname = "SCENE_GalaxyMapObject_layout_properties" 
+    bl_space_type = 'PROPERTIES'
+    bl_region_type = 'WINDOW'
+    #bl_category = "Mario Galaxy"
+    bl_context = "object"
+
+    def draw(self, context): #General Object
+    
+        obj = context.object
+        if obj is None:
+            layout = self.layout
+            obj = context.object
+            row = layout.row()
+            row.label(text="No Galaxy Objekt selected", icon='QUESTION')
+            print("wtf")
+            return
+        else:
+            SMG_ObjLayoutStructure(self, context)
 
 class LayoutSMGMapScenarioPanel(bpy.types.Panel):
 
@@ -8557,7 +8893,6 @@ class LayoutSMGMap_ChangeAreaShapePanel(bpy.types.Menu):
         layout.operator("smgmaparea4.changeto4", icon='MOD_SOFT')
 
 ###Register -----------------------------------------------------
-
 def register():
     bpy.utils.register_class(GalaxyMapOperator1)
     bpy.utils.register_class(GalaxyMapOperator2)
@@ -8598,7 +8933,8 @@ def register():
     
 
     bpy.utils.register_class(LayoutSMGMapPanel)
-    bpy.utils.register_class(LayoutSMGMapObjectPanel)
+    bpy.utils.register_class(LayoutSMGMapObjectPanel_VIEW3D)
+    bpy.utils.register_class(LayoutSMGMapObjectPanel_PROPERTIES)
     bpy.utils.register_class(LayoutSMGMapMenu1)
     bpy.utils.register_class(LayoutSMGMap_AddObjPanel)
     bpy.utils.register_class(LayoutSMGMap_AddObjPanelStarter)
@@ -8697,7 +9033,8 @@ def unregister():
 
 
     bpy.utils.unregister_class(LayoutSMGCMapPanel)
-    bpy.utils.unregister_class(LayoutSMGMapObjectPanel)
+    bpy.utils.unregister_class(LayoutSMGMapObjectPanel_VIEW3D)
+    bpy.utils.unregister_class(LayoutSMGMapObjectPanel_PROPERTIES)
     bpy.utils.unregister_class(LayoutSMGMapMenu1)
     bpy.utils.unregister_class(LayoutSMGMap_AddObjPanel)
     bpy.utils.unregister_class(LayoutSMGMap_AddObjPanelStarter)
