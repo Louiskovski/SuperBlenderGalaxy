@@ -79,10 +79,6 @@ Paths can have parameters per point, so to edit these, go to editing mode and se
 
 To get more point settings for an extra ordinary path, click on **Add complex Point Settings**.
 
-The Path ID is defined here. If you add a new path, you must enter a new ID here:
-
-![screenshot](pictureB.png)
-
 ### Layer Editing
 
 Each object, except paths, has an Layer field to control, in which scenario it is there and in which not. Set either **Common** for always being there, or LayerA - LayerP. Blender will not update the visibility immediately, so click on **Update Layer Info** in the *Mario Galaxy- Map Tools* tab
